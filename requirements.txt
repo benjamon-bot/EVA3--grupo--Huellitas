@@ -1,5 +1,5 @@
-Django>=5.2,<6.0 # 5.2 LTS: soporte hasta abril de 2028
-djangorestframework
-django-cors-headers
-oracledb
-python-dotenv
+Django==5.2.19
+djangorestframework==3.18.3
+django-cors-headers==4.9.0
+oracledb==26.1.0
+python-dotenv==1.2.4

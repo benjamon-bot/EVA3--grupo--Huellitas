@@ -17,7 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 
-from rest_framework.authtoken.views import obtain_auth_token
+
 
 from .auth_views import CsrfView, LoginView, LogoutView, MeView
 
@@ -29,6 +29,6 @@ urlpatterns = [
     path("api/auth/login/", LoginView.as_view(), name="auth-login"),
     path("api/auth/me/", MeView.as_view(), name="auth-me"),
     path("api/auth/logout/", LogoutView.as_view(), name="auth-logout"),
-    path("api/token/", obtain_auth_token, name="api-token"),
+
 ]
 

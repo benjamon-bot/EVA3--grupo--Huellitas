@@ -40,6 +40,7 @@ class LoginView(APIView):
     permission_classes = [AllowAny]
 
     def post(self, request):
+        CookieTokenAuthentication().enforce_csrf(request)
         serializer = AuthTokenSerializer(
             data=request.data,
             context={"request": request},
@@ -67,7 +68,8 @@ class MeView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        return Response({"username": request.user.username})
+        return Response({"username": request.user.username,
+                         "roles": list(request.user.groups.values_list("name", flat=True))})
 
 
 class LogoutView(APIView):
