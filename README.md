@@ -12,8 +12,6 @@ Python 3.12 o superior, Git, una cuenta en FreeSQL y (opcional) SQL Developer.
 1. Clonar el repositorio y crear el entorno virtual:
 
 ```powershell
-git clone URL-DEL-REPOSITORIO
-cd NOMBRE-DE-LA-CARPETA
 python -m venv entorno
 ./entorno/Scripts/Activate.ps1
 pip install -r requirements.txt
