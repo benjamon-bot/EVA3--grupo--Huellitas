@@ -11,9 +11,13 @@ class PermisoClinica(BasePermission):
             return False
         if request.method in SAFE_METHODS:
             return True
-        if view.basename == "atenciones":
-            if view.action == "create":
+        if view.basename in ('duenos', 'mascotas'):
+            return view.action in ('create', 'partial_update')
+        if view.basename == 'atenciones':
+            if view.action == 'create':
                 return True
-            if view.action == "estado":
-                return request.data.get("estado") == "PAGADA" if isinstance(request.data, dict) else False
+            if view.action == 'estado':
+                estado = request.data.get('estado') if isinstance(request.data, dict) else None
+                return estado in ('PAGADA', 'CANCELADA')
         return False
+

@@ -16,7 +16,7 @@ INSERT INTO duenos (
     direccion
 )
 VALUES (
-    '11111111-1',
+    '12345678-5',
     'Ana Rojas Soto',
     '+56911111111',
     'ana.rojas@correo.cl',
@@ -32,7 +32,7 @@ INSERT INTO duenos (
     direccion
 )
 VALUES (
-    '22222222-2',
+    '15872340-9',
     'Benjamin Munoz Diaz',
     '+56922222222',
     'benjamin.munoz@correo.cl',
@@ -48,7 +48,7 @@ INSERT INTO duenos (
     direccion
 )
 VALUES (
-    '33333333-3',
+    '17403921-6',
     'Camila Perez Lagos',
     '+56933333333',
     'camila.perez@correo.cl',
@@ -70,7 +70,7 @@ INSERT INTO mascotas (
     activo
 )
 VALUES (
-    '11111111-1',
+    '12345678-5',
     'Luna',
     'PERRO',
     'Labrador',
@@ -90,7 +90,7 @@ INSERT INTO mascotas (
     activo
 )
 VALUES (
-    '22222222-2',
+    '15872340-9',
     'Milo',
     'GATO',
     'Siames',
@@ -110,7 +110,7 @@ INSERT INTO mascotas (
     activo
 )
 VALUES (
-    '33333333-3',
+    '17403921-6',
     'Copito',
     'CONEJO',
     NULL,
@@ -200,7 +200,7 @@ SELECT
     'REALIZADA'
 FROM mascotas
 WHERE nombre = 'Luna'
-AND rut_dueno = '11111111-1';
+AND rut_dueno = '12345678-5';
 
 
 -- ============================================================
@@ -223,7 +223,7 @@ INNER JOIN mascotas m
     ON m.id_mascota = a.id_mascota
 CROSS JOIN servicios s
 WHERE m.nombre = 'Luna'
-AND m.rut_dueno = '11111111-1'
+AND m.rut_dueno = '12345678-5'
 AND s.nombre = 'Consulta general';
 
 
@@ -247,15 +247,67 @@ INNER JOIN mascotas m
     ON m.id_mascota = a.id_mascota
 CROSS JOIN servicios s
 WHERE m.nombre = 'Luna'
-AND m.rut_dueno = '11111111-1'
+AND m.rut_dueno = '12345678-5'
 AND s.nombre = 'Vacunacion';
 
 
 -- Confirma todos los cambios.
 
-INSERT INTO duenos (rut,nombre,email) VALUES ('44444444-4','Ana Soto','ana@example.org');
-INSERT INTO duenos (rut,nombre,email) VALUES ('55555555-5','Luis Rojas','luis@example.org');
-INSERT INTO mascotas (rut_dueno,nombre,especie) VALUES ('44444444-4','Nube','GATO');
-INSERT INTO mascotas (rut_dueno,nombre,especie) VALUES ('55555555-5','Sol','PERRO');
-INSERT INTO servicios (codigo,nombre,precio,activo) VALUES ('S005','Control dental',16000,1);
+INSERT INTO duenos (rut, nombre, telefono, email, direccion)
+VALUES ('18654207-K', 'Paula Fuentes Araya', '+56944556677', 'paula.fuentes@correo.cl', 'Pasaje Los Aromos 210, Renca');
+
+INSERT INTO duenos (rut, nombre, telefono, email, direccion)
+VALUES ('14290385-7', 'Luis Rojas Vera', '+56955667788', 'luis.rojas@correo.cl', 'Av. Condell 845, Providencia');
+
+INSERT INTO mascotas (rut_dueno, nombre, especie, raza, fecha_nacimiento, sexo)
+VALUES ('18654207-K', 'Nube', 'GATO', 'Angora', DATE '2020-06-12', 'HEMBRA');
+
+INSERT INTO mascotas (rut_dueno, nombre, especie, raza, fecha_nacimiento, sexo)
+VALUES ('14290385-7', 'Sol', 'PERRO', 'Quiltro', DATE '2019-11-03', 'MACHO');
+
+INSERT INTO servicios (codigo, nombre, descripcion, precio, activo)
+VALUES ('S005', 'Control dental', 'Revision y limpieza dental de la mascota', 16000, 1);
+
+-- AGENDADA (Milo)
+INSERT INTO atenciones (id_mascota, fecha, motivo, total, estado)
+SELECT id_mascota, TIMESTAMP '2026-12-10 13:00:00', 'Control de rutina', 20000, 'AGENDADA'
+FROM mascotas WHERE nombre = 'Milo';
+
+INSERT INTO detalle_atencion (id_atencion, id_servicio, cantidad, precio_unitario)
+SELECT a.id_atencion, s.id_servicio, 1, s.precio
+FROM atenciones a CROSS JOIN servicios s
+WHERE a.motivo = 'Control de rutina' AND s.nombre = 'Consulta general';
+
+-- REALIZADA (Copito)
+INSERT INTO atenciones (id_mascota, fecha, motivo, diagnostico, total, estado)
+SELECT id_mascota, TIMESTAMP '2026-11-20 14:30:00', 'Desparasitacion preventiva', 'Sin hallazgos', 12000, 'REALIZADA'
+FROM mascotas WHERE nombre = 'Copito';
+
+INSERT INTO detalle_atencion (id_atencion, id_servicio, cantidad, precio_unitario)
+SELECT a.id_atencion, s.id_servicio, 1, s.precio
+FROM atenciones a CROSS JOIN servicios s
+WHERE a.motivo = 'Desparasitacion preventiva' AND s.nombre = 'Desparasitacion';
+
+-- PAGADA (Nube): vacuna 15000 + corte de unas 8000 = 23000
+INSERT INTO atenciones (id_mascota, fecha, motivo, diagnostico, total, estado)
+SELECT id_mascota, TIMESTAMP '2026-11-05 15:00:00', 'Vacuna anual y corte de unas', 'Control al dia', 23000, 'PAGADA'
+FROM mascotas WHERE nombre = 'Nube';
+
+INSERT INTO detalle_atencion (id_atencion, id_servicio, cantidad, precio_unitario)
+SELECT a.id_atencion, s.id_servicio, 1, s.precio
+FROM atenciones a CROSS JOIN servicios s
+WHERE a.motivo = 'Vacuna anual y corte de unas' AND s.nombre IN ('Vacunacion', 'Corte de unas');
+
+-- CANCELADA (Sol)
+INSERT INTO atenciones (id_mascota, fecha, motivo, total, estado)
+SELECT id_mascota, TIMESTAMP '2026-11-28 12:00:00', 'Consulta cancelada por el dueno', 20000, 'CANCELADA'
+FROM mascotas WHERE nombre = 'Sol';
+
+INSERT INTO detalle_atencion (id_atencion, id_servicio, cantidad, precio_unitario)
+SELECT a.id_atencion, s.id_servicio, 1, s.precio
+FROM atenciones a CROSS JOIN servicios s
+WHERE a.motivo = 'Consulta cancelada por el dueno' AND s.nombre = 'Consulta general';
+
+
+
 COMMIT;
