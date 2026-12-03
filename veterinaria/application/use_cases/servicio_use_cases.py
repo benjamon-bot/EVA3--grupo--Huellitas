@@ -31,7 +31,11 @@ class CrearServicioUseCase:
         _validar_precio(precio)
         if self.repo.existe_nombre(datos["nombre"]):
             raise ServicioDuplicadoError("Ya existe un servicio con ese nombre.")
+        codigo = datos["codigo"].strip().upper()
+        if self.repo.existe_codigo(codigo):
+            raise ServicioDuplicadoError("Código de servicio ocupado.")
         return self.repo.guardar(Servicio(
+            codigo=codigo,
             nombre=datos["nombre"], precio=precio,
             descripcion=datos.get("descripcion"), activo=datos.get("activo", True)))
 
@@ -39,6 +43,9 @@ class ActualizarServicioUseCase:
     def __init__(self, repo): self.repo = repo
     def ejecutar(self, servicio_id, datos):
         servicio = ObtenerServicioUseCase(self.repo).ejecutar(servicio_id)
+        servicio.codigo = datos.get("codigo", servicio.codigo).strip().upper()
+        if self.repo.existe_codigo(servicio.codigo, excluir_id=servicio_id):
+            raise ServicioDuplicadoError("Código de servicio ocupado.")
         servicio.nombre = datos.get("nombre", servicio.nombre)
         servicio.descripcion = datos.get("descripcion", servicio.descripcion)
         servicio.precio = Decimal(str(datos.get("precio", servicio.precio)))

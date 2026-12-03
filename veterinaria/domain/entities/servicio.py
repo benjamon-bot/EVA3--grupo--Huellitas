@@ -6,6 +6,7 @@ from typing import Optional
 class Servicio:
     nombre: str
     precio: Decimal
+    codigo: str
     descripcion: Optional[str] = None
     activo: bool = True
     id: Optional[int] = None

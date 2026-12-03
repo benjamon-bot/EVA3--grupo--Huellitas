@@ -1,4 +1,5 @@
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from decimal import Decimal
 
 from veterinaria.application.exceptions import (
@@ -87,7 +88,9 @@ class CrearAtencionUseCase:
 
     def ejecutar(self, datos):
         mascota_id = int(datos["mascota_id"])
-        fecha = datos.get("fecha")
+        fecha = datos.get("fecha") or datetime.now(ZoneInfo("America/Santiago"))
+        if fecha.tzinfo is not None:
+            fecha = fecha.astimezone(ZoneInfo("America/Santiago"))
 
         if self.mascotas.obtener_por_id(mascota_id) is None:
             raise MascotaNoEncontradaError(
@@ -109,6 +112,10 @@ class CrearAtencionUseCase:
                 "Debe incluir al menos un servicio."
             )
 
+        ids = [item["servicio_id"] for item in detalles_datos]
+        if len(set(ids)) != len(ids):
+            raise AtencionDuplicadaError("Un servicio aparece dos veces.")
+
         detalles = [
             _crear_detalle(detalle, self.servicios)
             for detalle in detalles_datos
@@ -123,6 +130,8 @@ class CrearAtencionUseCase:
             detalles=detalles,
         )
         atencion.recalcular_total()
+        if atencion.total >= 10**10:
+            raise PrecioDetalleInvalidoError("El total excede la capacidad de Oracle.")
 
         return self.repo.registrar(atencion)
 

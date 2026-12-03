@@ -1,4 +1,6 @@
 from django.db import transaction
+from veterinaria.application.exceptions import CambioEstadoInvalidoError, AtencionDuplicadaError
+from veterinaria.infrastructure.models.mascota import MascotaModel
 
 from veterinaria.domain.entities.atencion import Atencion
 from veterinaria.domain.entities.detalle_atencion import DetalleAtencion
@@ -55,6 +57,9 @@ class DjangoAtencionRepository(AtencionRepository):
 
     def registrar(self, atencion):
         with transaction.atomic(using=DB):
+            MascotaModel.objects.using(DB).select_for_update().get(id=atencion.mascota_id)
+            if self.existe_agendada_en_fecha(atencion.mascota_id, atencion.fecha.date()):
+                raise AtencionDuplicadaError("La mascota ya tiene una atención ese día.")
             valores = {
                 "mascota_id": atencion.mascota_id,
                 "motivo": atencion.motivo,
@@ -87,13 +92,18 @@ class DjangoAtencionRepository(AtencionRepository):
         return self.obtener_por_id(atencion.id)
 
     def cambiar_estado(self, atencion, nuevo_estado):
-        AtencionModel.objects.using(DB).filter(id=atencion.id).update(
+        cambios = AtencionModel.objects.using(DB).filter(id=atencion.id, estado=atencion.estado).update(
             estado=nuevo_estado
         )
+        if not cambios:
+            raise CambioEstadoInvalidoError("El estado ya cambió. Actualiza la consulta.")
         return self.obtener_por_id(atencion.id)
 
     def eliminar(self, atencion_id):
         with transaction.atomic(using=DB):
+            cabecera = AtencionModel.objects.using(DB).select_for_update().filter(id=atencion_id).first()
+            if cabecera is None or cabecera.estado != "AGENDADA":
+                raise CambioEstadoInvalidoError("Solo se elimina una atención agendada.")
             DetalleAtencionModel.objects.using(DB).filter(
                 atencion_id=atencion_id
             ).delete()
@@ -101,3 +111,17 @@ class DjangoAtencionRepository(AtencionRepository):
                 id=atencion_id
             ).delete()
         return borrados > 0
+
+    def reemplazar_detalles(self, atencion):
+        with transaction.atomic(using=DB):
+            cabecera = AtencionModel.objects.using(DB).select_for_update().get(id=atencion.id)
+            if cabecera.estado != "AGENDADA":
+                raise CambioEstadoInvalidoError("La atención ya cambió de estado.")
+            lineas = DetalleAtencionModel.objects.using(DB)
+            lineas.filter(atencion_id=atencion.id).delete()
+            for item in atencion.detalles:
+                lineas.create(atencion_id=atencion.id, servicio_id=item.servicio_id,
+                              cantidad=item.cantidad, precio_unitario=item.precio_unitario)
+            cabecera.total = atencion.total
+            cabecera.save(using=DB, update_fields=["total"])
+            return self.obtener_por_id(atencion.id)

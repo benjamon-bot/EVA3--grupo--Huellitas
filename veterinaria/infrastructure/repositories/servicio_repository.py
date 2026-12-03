@@ -3,10 +3,10 @@ from veterinaria.domain.entities.servicio import Servicio
 from veterinaria.domain.repositories.servicio_repository import ServicioRepository
 from veterinaria.infrastructure.models.servicio import ServicioModel
 
-CAMPOS = ["nombre", "descripcion", "precio", "activo"]
+CAMPOS = ["codigo", "nombre", "descripcion", "precio", "activo"]
 
 def _to_entity(m):
-    return Servicio(id=m.id, nombre=m.nombre, descripcion=m.descripcion,
+    return Servicio(id=m.id, codigo=m.codigo, nombre=m.nombre, descripcion=m.descripcion,
         precio=m.precio, activo=m.activo)
 
 class DjangoServicioRepository(ServicioRepository):
@@ -19,6 +19,8 @@ class DjangoServicioRepository(ServicioRepository):
         q = ServicioModel.objects.filter(nombre=nombre)
         if excluir_id is not None: q = q.exclude(id=excluir_id)
         return q.exists()
+    def existe_codigo(self, codigo, excluir_id=None):
+        return ServicioModel.objects.filter(codigo=codigo).exclude(id=excluir_id).exists()
     def esta_en_uso(self, servicio_id):
         from veterinaria.infrastructure.models.detalle_atencion import DetalleAtencionModel
         return DetalleAtencionModel.objects.filter(servicio_id=servicio_id).exists()

@@ -125,13 +125,13 @@ VALUES (
 -- ============================================================
 
 INSERT INTO servicios (
-    nombre,
+    codigo, nombre,
     descripcion,
     precio,
     activo
 )
 VALUES (
-    'Consulta general',
+    'S001', 'Consulta general',
     'Evaluacion general realizada por la clinica veterinaria',
     20000,
     1
@@ -139,13 +139,13 @@ VALUES (
 
 
 INSERT INTO servicios (
-    nombre,
+    codigo, nombre,
     descripcion,
     precio,
     activo
 )
 VALUES (
-    'Vacunacion',
+    'S002', 'Vacunacion',
     'Aplicacion de vacuna indicada para la mascota',
     15000,
     1
@@ -153,13 +153,13 @@ VALUES (
 
 
 INSERT INTO servicios (
-    nombre,
+    codigo, nombre,
     descripcion,
     precio,
     activo
 )
 VALUES (
-    'Desparasitacion',
+    'S003', 'Desparasitacion',
     'Tratamiento de desparasitacion interna o externa',
     12000,
     1
@@ -167,13 +167,13 @@ VALUES (
 
 
 INSERT INTO servicios (
-    nombre,
+    codigo, nombre,
     descripcion,
     precio,
     activo
 )
 VALUES (
-    'Corte de unas',
+    'S004', 'Corte de unas',
     'Corte y revision de las unas de la mascota',
     8000,
     1
@@ -253,4 +253,9 @@ AND s.nombre = 'Vacunacion';
 
 -- Confirma todos los cambios.
 
+INSERT INTO duenos (rut,nombre,email) VALUES ('44444444-4','Ana Soto','ana@example.org');
+INSERT INTO duenos (rut,nombre,email) VALUES ('55555555-5','Luis Rojas','luis@example.org');
+INSERT INTO mascotas (rut_dueno,nombre,especie) VALUES ('44444444-4','Nube','GATO');
+INSERT INTO mascotas (rut_dueno,nombre,especie) VALUES ('55555555-5','Sol','PERRO');
+INSERT INTO servicios (codigo,nombre,precio,activo) VALUES ('S005','Control dental',16000,1);
 COMMIT;

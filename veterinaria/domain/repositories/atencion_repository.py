@@ -30,3 +30,6 @@ class AtencionRepository(ABC):
 
     @abstractmethod
     def eliminar(self, atencion_id: int) -> bool: ...
+
+    @abstractmethod
+    def reemplazar_detalles(self, atencion: Atencion) -> Atencion: ...

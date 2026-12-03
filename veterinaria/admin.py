@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.db import models
 
 from veterinaria.infrastructure.models import (
     AtencionModel,
@@ -8,19 +9,29 @@ from veterinaria.infrastructure.models import (
 )
 
 
+class ConsultaAdmin(admin.ModelAdmin):
+    """Las escrituras pasan por los casos de uso de la API."""
+    def has_add_permission(self, request):
+        return False
+    def has_change_permission(self, request, obj=None):
+        return False
+    def has_delete_permission(self, request, obj=None):
+        return False
+
 @admin.register(DuenoModel)
-class DuenoAdmin(admin.ModelAdmin):
+class DuenoAdmin(ConsultaAdmin):
     list_display = (
         "rut", "nombre", "telefono", "email",
         "direccion", "fecha_registro",
     )
+    list_filter = ("fecha_registro",)
     list_display_links = ("rut", "nombre")
     search_fields = ("rut", "nombre", "email")
     ordering = ("nombre",)
 
 
 @admin.register(MascotaModel)
-class MascotaAdmin(admin.ModelAdmin):
+class MascotaAdmin(ConsultaAdmin):
     list_display = (
         "id", "nombre", "especie", "raza",
         "dueno", "sexo", "activo",
@@ -33,12 +44,12 @@ class MascotaAdmin(admin.ModelAdmin):
 
 
 @admin.register(ServicioModel)
-class ServicioAdmin(admin.ModelAdmin):
+class ServicioAdmin(ConsultaAdmin):
     list_display = (
-        "id", "nombre", "descripcion", "precio", "activo",
+        "id", "codigo", "nombre", "descripcion", "precio", "activo",
     )
     list_filter = ("activo",)
-    search_fields = ("nombre",)
+    search_fields = ("codigo", "nombre")
     ordering = ("nombre",)
 
 
@@ -72,5 +83,33 @@ class AtencionAdmin(admin.ModelAdmin):
     def has_change_permission(self, request, obj=None):
         return False
 
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+class LineaConsulta(models.Model):
+    clave = models.CharField(primary_key=True, max_length=60)
+    id_atencion = models.IntegerField()
+    id_servicio = models.IntegerField()
+    servicio = models.CharField(max_length=100)
+    cantidad = models.IntegerField()
+    precio_unitario = models.DecimalField(max_digits=10, decimal_places=2)
+    subtotal = models.DecimalField(max_digits=12, decimal_places=2)
+
+    class Meta:
+        managed = False
+        db_table = "vw_detalle_admin"
+        verbose_name = "detalle de atención"
+        verbose_name_plural = "detalles de atención"
+
+@admin.register(LineaConsulta)
+class DetalleAdmin(admin.ModelAdmin):
+    list_display = ("id_atencion", "servicio", "cantidad", "precio_unitario", "subtotal")
+    list_filter = ("servicio",)
+    search_fields = ("clave", "servicio")
+    ordering = ("-id_atencion",)
+    def has_add_permission(self, request):
+        return False
+    def has_change_permission(self, request, obj=None):
+        return False
     def has_delete_permission(self, request, obj=None):
         return False
