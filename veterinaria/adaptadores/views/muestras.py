@@ -9,7 +9,7 @@ from veterinaria.application.use_cases import mascota_use_cases as m
 from veterinaria.application.use_cases import servicio_use_cases as s
 from veterinaria.infrastructure import di
 
-class MaestraViewSet(viewsets.ViewSet):
+class MuestraViewSet(viewsets.ViewSet):
     permission_classes = [PermisoClinica]
     lookup_value_regex = "[^/]+"
 
@@ -42,13 +42,13 @@ class MaestraViewSet(viewsets.ViewSet):
         self.baja(self.repo()).ejecutar(pk)
         return Response(status=204)
 
-class DuenoViewSet(MaestraViewSet):
+class DuenoViewSet(MuestraViewSet):
     entrada = DuenoEntrada
     repo = staticmethod(di.get_dueno_repository)
     listado, consulta = d.ListarDuenosUseCase, d.ObtenerDuenoUseCase
     alta, edicion, baja = d.CrearDuenoUseCase, d.ActualizarDuenoUseCase, d.EliminarDuenoUseCase
 
-class MascotaViewSet(MaestraViewSet):
+class MascotaViewSet(MuestraViewSet):
     lookup_value_regex = "[0-9]+"
     entrada = MascotaEntrada
     repo = staticmethod(di.get_mascota_repository)
@@ -57,7 +57,7 @@ class MascotaViewSet(MaestraViewSet):
     def escritura(self):
         return [self.repo(), di.get_dueno_repository()]
 
-class ServicioViewSet(MaestraViewSet):
+class ServicioViewSet(MuestraViewSet):
     lookup_value_regex = "[0-9]+"
     entrada = ServicioEntrada
     repo = staticmethod(di.get_servicio_repository)
