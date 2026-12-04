@@ -11,9 +11,13 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 ### Benja
  
 - **Qué hice:** Creé las 5 tablas de Oracle (duenos, mascotas, servicios, atenciones y detalle_atencion) con sus restricciones, y el script de datos de ejemplo. Configuré las dos bases de datos (SQLite y Oracle) con su router y probé la conexión.
+
 - **Archivos:** `sql/01_crear_tablas.sql`, `sql/02_datos_ejemplo.sql`, `veterinaria_project/settings.py`, `veterinaria_project/routers.py`.
+
 - **Problema y cómo lo resolví:** En este commit se subieron por error archivos compilados (`.pyc` de la carpeta `__pycache__`). Queda pendiente sacarlos del repositorio con `git rm --cached`.
+
 - **Próxima semana:** Entidades de dominio, puertos, casos de uso, modelos y repositorios de las entidades maestras.
+
 - **IA:** No usé IA.
 
 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════ 
@@ -21,9 +25,13 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 ### Nain
 
 - **Qué hice:** Creé la base del proyecto Django: `manage.py`, `requirements.txt`, el paquete `veterinaria_project` (settings, urls, asgi, wsgi) y la app `veterinaria` con su estructura inicial.
+
 - **Archivos:** `manage.py`, `requirements.txt`, `veterinaria_project/settings.py`, `veterinaria_project/urls.py`, `veterinaria_project/asgi.py`, `veterinaria_project/wsgi.py`, `veterinaria/admin.py`, `veterinaria/apps.py`, `veterinaria/models.py`, `veterinaria/tests.py`, `veterinaria/views.py`.
+
 - **Problema y cómo lo resolví:** En este commit se subieron por error archivos compilados (`.pyc` de `__pycache__`). Los saqué del repositorio en la semana 2.
+
 - **Próxima semana:** Entidad **dueños** en todas sus capas.
+
 - **IA:** [no use IA]
 
 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════ 
@@ -35,9 +43,13 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 - `segundo comit villarroel` (`a5922f4`) 
 
 - **Qué hice:** En el primer commit creé las carpetas de adaptadores, aplicación, dominio e infraestructura. También preparé los archivos iniciales de SQL, `.env.example` y `.gitignore`. En el segundo commit agregué el README, el diccionario de datos y el modelo entidad–relación de la clínica.
+
 - **Archivos principales:** `.env.example`, `.gitignore`, `sql/01_crear_tablas.sql`, `sql/02_datos_ejemplo.sql`, `README.md`, `docs/diccionario_de_datos.docx` y `docs/modelo_er.png`.
+
 - **Problema y cómo lo resolví:** Al comenzar necesitábamos una estructura común para trabajar los tres. Organicé el código por capas, dejé los scripts de Oracle en `sql/` y reuní el diccionario y el diagrama en `docs/`.
+
 - **Próxima semana:** Completar las instrucciones de instalación y desarrollar el CRUD de mascotas.
+
 - **IA:** No usé IA esta semana.
  
 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -49,9 +61,13 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 ### Benja
  
 - **Qué hice:** Programé la entidad **servicios** en todas sus capas: entidad de dominio, puerto del repositorio, casos de uso, modelo y repositorio. Agregué también la entidad de dominio y el modelo de **detalle_atencion**, y creé el contenedor de dependencias `di.py`.
+
 - **Archivos:** `veterinaria/domain/entities/servicio.py`, `veterinaria/domain/entities/detalle_atencion.py`, `veterinaria/domain/repositories/servicio_repository.py`, `veterinaria/application/use_cases/servicio_use_cases.py`, `veterinaria/infrastructure/models/servicio.py`, `veterinaria/infrastructure/models/detalle_atencion.py`, `veterinaria/infrastructure/repositories/servicio_repository.py`, `veterinaria/infrastructure/di.py`.
+
 - **Problema y cómo lo resolví:** Di el CRUD por terminado, pero tenía errores que no había visto. Los fui corrigiendo en las semanas 3 y 4.
+
 - **Próxima semana:** Repositorio del detalle de atención, pruebas de las reglas de negocio y autenticación.
+
 - **IA:** No usé IA.
 
 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -59,9 +75,13 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 ### Nain
 
 - **Qué hice:** Programé la entidad **dueños** en todas sus capas: entidad de dominio, puerto del repositorio, casos de uso (listar, obtener, crear, actualizar y eliminar), modelo y repositorio. Los casos de uso validan que el RUT y el email no se repitan y no dejan eliminar un dueño que tenga mascotas. Creé también `exceptions.py` con las excepciones de la aplicación.
+
 - **Archivos:** `veterinaria/domain/entities/dueno.py`, `veterinaria/domain/repositories/dueno_repository.py`, `veterinaria/application/use_cases/dueno_use_cases.py`, `veterinaria/application/exceptions.py`, `veterinaria/infrastructure/models/dueno.py`, `veterinaria/infrastructure/repositories/dueno_repository.py`, `.env.example`.
+
 - **Problema y cómo lo resolví:** Subí `.env.example` con el usuario y la contraseña reales de la base de datos; lo corregí en la semana 3 dejándolos vacíos. También eliminé los `.pyc` que se habían subido en la semana 1. Además, `tiene_mascotas` depende del modelo de mascotas de un compañero, por eso lo importé dentro del método.
+
 - **Próxima semana:** Casos de uso y reglas de negocio de la atención.
+
 - **IA:** [no use IA]
 
 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -71,10 +91,15 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 **Mis commits**
 - `readme` (`607e2e2`)
 - `comit 3 villarroel` (`ca5cef1`) 
+
 - **Qué hice:** Actualicé el README con los pasos para activar el entorno en PowerShell, instalar las dependencias y comprobar la conexión con la base `negocio`. Después programé las operaciones para crear, listar, consultar, actualizar y eliminar mascotas. También dejé preparada la base de la entidad Atención.
+
 - **Archivos principales:** `README.md`, `veterinaria/application/use_cases/mascota_use_cases.py`, las entidades y modelos de mascota y atención, y sus repositorios en `veterinaria/infrastructure/repositories/`.
+
 - **Problema y cómo lo resolví:** Para registrar una mascota tenía que comprobar que el dueño existiera. En el caso de uso consulté el repositorio de dueños con el RUT recibido antes de guardar la mascota. También agregué una comprobación para impedir que se elimine una mascota que ya tiene atenciones.
+
 - **Próxima semana:** Completar el repositorio de atenciones para guardar cada visita junto con los servicios realizados.
+
 - **IA:** Usé ChatGPT para comparar mi código con el resultado esperado del manual y entender cómo corregir los errores que encontré.
 
 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -88,14 +113,17 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 **Commit 3 de Benja** (6964767)
  
 - **Qué hice:** Agregué el puerto y el repositorio de **detalle_atencion**, actualicé `di.py` y creé un archivo de pruebas de las reglas de negocio.
+
 - **Archivos:** `veterinaria/domain/repositories/detalle_atencion_repository.py`, `veterinaria/infrastructure/repositories/detalle_atencion_repository.py`, `veterinaria/infrastructure/di.py`, `veterinaria/test_semana3.py`.
  
 **Commit 3 de Benja (2)** (e711001)
  
 - **Qué hice:** Eliminé `test_semana3.py` y dejé las pruebas en `veterinaria/tests.py`. Agregué el login, logout y «quién soy» de la API con el token en cookie HttpOnly y CSRF.
+
 - **Archivos:** `veterinaria/test_semana3.py` (eliminado), `veterinaria/tests.py`, `veterinaria_project/autentication.py`, `veterinaria_project/auth_views.py`.
  
 - **Problema y cómo lo resolví:** El archivo de autenticación quedó con el nombre mal escrito (`autentication.py`) y no coincidía con las importaciones de `settings.py` y `auth_views.py`. Lo corregí en la semana 4. En el segundo commit también corregí errores que no había visto en otros archivos.
+
 - **Próxima semana:** Dejar el backEnd terminado y corregir observaciones.
 - **IA:** No usé IA.
 
@@ -106,9 +134,13 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 **Commit 3 Nain** 
 
 - **Qué hice:** Programé la entidad principal **atención**. Creé el puerto del repositorio y los casos de uso (listar, obtener, crear, actualizar, cambiar estado y eliminar). En la entidad definí los estados y sus transiciones permitidas y mejoré el cálculo del total. Los casos de uso validan que la mascota exista, que no tenga otra atención agendada el mismo día, que haya al menos un detalle, que el servicio esté activo, que la cantidad sea mayor que cero y que el precio no sea negativo. Solo se puede eliminar una atención en estado AGENDADA. Agregué dos excepciones nuevas y limpié `.env.example`.
+
 - **Archivos:** `veterinaria/application/use_cases/atencion_use_cases.py` (nuevo), `veterinaria/application/use_cases/__init__.py`, `veterinaria/application/exceptions.py`, `veterinaria/domain/entities/atencion.py`, `veterinaria/domain/entities/detalle_atencion.py`, `veterinaria/domain/repositories/atencion_repository.py`, `.env.example`.
+
 - **Problema y cómo lo resolví:** Las credenciales reales de la base de datos habían quedado en `.env.example` desde la semana 2. Las eliminé y dejé las variables vacías.
+
 - **Próxima semana:** Rutas de la API.
+
 - **IA:** [se uso ia solo para verificar que todo este correcto]
 
 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -120,9 +152,13 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 - `comit 5 de villarroel` (`bf61684`) 
 
 - **Qué hice:** En el primer commit trabajé en la entidad Atención y su repositorio. En el método `registrar` agrupé el guardado de la atención y sus líneas de detalle en una sola transacción. También incorporé la lectura de los servicios al consultar una atención. En el segundo commit configuré el panel de administración. Por ejemplo, en el listado de mascotas agregué la búsqueda por nombre y los filtros por especie, sexo y estado activo.
+
 - **Archivos principales:** `veterinaria/domain/entities/atencion.py`, `veterinaria/domain/repositories/atencion_repository.py`, `veterinaria/infrastructure/__init__.py`, `veterinaria/infrastructure/repositories/atencion_repository.py` y `veterinaria/admin.py`.
+
 - **Problema y cómo lo resolví:** Una visita se guarda en dos tablas: `atenciones` contiene los datos de la visita y `detalle_atencion` contiene los servicios realizados. Si fallaba el guardado de un servicio, podía quedar una atención incompleta. Usé `transaction.atomic(using=DB)` para que un error revirtiera toda la operación.
+
 - **Próxima semana:** Conectar las vistas con las rutas de la API y preparar una prueba que demuestre qué ocurre si falla una línea de detalle.
+
 - **IA:** Usé ChatGPT para revisar errores y comparar mi implementación con la del manual.
 
 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -136,6 +172,7 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 **Commit 4 de Benja** (d6acc71)
  
 - **Qué hice:** Agregué los casos de uso del detalle de atención y corregí errores en 12 archivos: los scripts SQL, el panel de administración, los casos de uso de atención y de servicio, la entidad servicio, y los repositorios y modelo de atención y servicio.
+
 - **Archivos:** `sql/01_crear_tablas.sql`, `sql/02_datos_ejemplo.sql`, `veterinaria/admin.py`, `veterinaria/application/use_cases/detalle_use_cases.py` (nuevo), `atencion_use_cases.py`, `servicio_use_cases.py`, `veterinaria/domain/entities/servicio.py`, los repositorios de atención y servicio (dominio e infraestructura) y el modelo de servicio.
  
 **Commit 4 de Benja (2)** (973b760)
@@ -145,24 +182,35 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 **Commit 4 de Benja (3)** (ec7552f)
  
 - **Qué hice:** Corregí errores de estructura que impedían arrancar el proyecto: renombré `autentication.py` a `autenticacion.py`, moví `entradas.py` a `adaptadores/serializers/`, vacié `infrastructure/__init__.py` (tenía importaciones inválidas), agregué los `__init__.py` de `management/` y `management/commands/`, y ajusté `.env.example` y `views/muestras.py`.
+
 - **Archivos:** `veterinaria_project/autenticacion.py`, `veterinaria/adaptadores/serializers/entradas.py`, `veterinaria/infrastructure/__init__.py`, `veterinaria/management/__init__.py`, `veterinaria/management/commands/__init__.py`, `.env.example`, `veterinaria/adaptadores/views/muestras.py`.
+
 - **Problema y cómo lo resolví:** El proyecto no arrancaba porque los nombres de algunos archivos no coincidían con las importaciones (`autentication` contra `autenticacion`, `entradas.py` fuera de `serializers/`) y porque `infrastructure/__init__.py` importaba módulos que no estaban ahí. Lo resolví renombrando y moviendo los archivos y vaciando ese `__init__.py`.
+
 - **Pendiente:** Diccionario de datos y modelo ER: a cargo de mis compañeros.
  
 **Commit 4 de Benja (4)**
  
 - **Qué hice:** Dejé el proyecto instalable y listo para arrancar: renombré `views/muestras.py` a `maestras.py` (la clase base es `maestraViewSet`: «maestras» por las entidades maestras dueños, mascotas y servicios), completé `.env.example` con `SECRET_KEY` y `DEBUG`, reescribí el README, amplié los datos de ejemplo y ajusté los permisos del rol recepción. Actualicé la bitácora.
+
 - **Archivos:** `.env.example`, `README.md`, `sql/02_datos_ejemplo.sql`, `veterinaria/adaptadores/views/maestras.py` (antes `muestras.py`), `veterinaria/adaptadores/permisos.py`, `docs/bitacora.md`.
+
 - **Cambio en `permisos.py`:** El rol recepción ahora puede crear y editar dueños y mascotas, y cancelar atenciones, además de agendar y cobrar. Lo hice porque la pauta dice que recepción «agenda y cobra», y para agendar a un cliente nuevo tiene que poder registrarlo. Sigue sin poder eliminar, cambiar servicios (precios) ni marcar atenciones como realizadas.
+
 - **Problema y cómo lo resolví:** Había renombrado el archivo a `muestras.py` sin saber que «maestras» viene de la pauta (entidades maestras, en contraste con la entidad principal). Como `urls.py` importaba `maestras`, el proyecto no arrancaba. Lo resolví devolviendo el nombre `maestras.py`.
+
 - **Verificación:** `python manage.py check` sin errores, y la instalación desde cero con `.env.example` funciona.
+
 - **Próxima semana:** API REST completa (Semana 5).
+
 - **IA:** Usé Claude para revisar el repositorio contra la pauta de las semanas 1 a 4 y para preparar la defensa. Me señaló los errores de nombres de archivos y del `.env.example`; los corregí yo en el repositorio.
 
 **Commit 4 de Benja (5)**
 
 - **Qué hice:** Saqué del repositorio los archivos compilados `.pyc` (carpetas `__pycache__`) que se habían subido por error desde la semana 1. El `.gitignore` ya los excluye.
+
 - **Archivos:** archivos `.pyc` de `veterinaria/` y `veterinaria_project/` (eliminados).
+
 - **Problema y cómo lo resolví:** `git` no estaba disponible en la terminal (uso GitHub Desktop), así que borré las carpetas `__pycache__` y subí la eliminación como commit.
 
 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════ 
@@ -172,7 +220,9 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 **Commit 4 Nain** (hash)
 
 - **Qué hice:** Creé las rutas de la API para dueños, mascotas, servicios y atenciones (listar/crear y detalle de cada una). En `veterinaria_project/urls.py` conecté esas rutas bajo `api/` y agregué las rutas de autenticación (`csrf`, `login`, `me` y `logout`) y `api/token/`.
+
 - **Archivos:** `veterinaria/adaptadores/urls.py` (nuevo), `veterinaria_project/urls.py`.
+
 - **Problema y cómo lo resolví:** Agregué `api/token/` sin necesitarlo, porque el login ya maneja el token con cookie. Lo quité en el commit siguiente.
 
 **Commit 4 de Nain (2)** (hash)
@@ -184,9 +234,13 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
   - Autenticación: el login ahora valida CSRF y «quién soy» devuelve los roles.
   - Configuración: `SECRET_KEY` y `DEBUG` salen de variables de entorno, `ALLOWED_HOSTS` quedó en `localhost`, el idioma pasó a `es-cl` y se conectó el manejador de errores.
   - Fijé las versiones en `requirements.txt` y quité `api/token/`.
+
 - **Archivos:** `veterinaria/adaptadores/permisos.py`, `veterinaria/adaptadores/errores.py`, `veterinaria/management/commands/roles_huellitas.py`, `veterinaria_project/auth_views.py`, `veterinaria_project/settings.py`, `veterinaria_project/urls.py`, `requirements.txt`, `.env.example`.
+
 - **Problema y cómo lo resolví:** `SECRET_KEY` y `DEBUG` estaban escritos directamente en `settings.py`. Los pasé a variables de entorno y agregué ambas a `.env.example`.
+
 - **Próxima semana:** Probar la API con cada rol y corregir observaciones.
+
 - **IA:** [se uso ia para verificar que todo este correcto]
 
 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -197,9 +251,14 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 - `comit 6 villarroel` (`e413e28`) 
 
 - **Qué hice:** Agregué los serializers de entrada y las vistas para dueños, mascotas, servicios y atenciones. Adapté las rutas con `SimpleRouter` para que cada petición llegara a la vista correspondiente. También corregí las importaciones de los repositorios y agregué una prueba de rollback de atenciones.
+
 - **Archivos de mi commit:** `pruebas/rollback_atencion.py`, `veterinaria/adaptadores/entradas.py`, `veterinaria/adaptadores/urls.py`, `veterinaria/adaptadores/views/atenciones.py`, `veterinaria/adaptadores/views/muestras.py` y `veterinaria/infrastructure/repositories/__init__.py`.
+
 - **Problema y cómo lo resolví:** Necesitaba demostrar que la transacción funcionaba aunque el guardado ya hubiera comenzado. Preparé una prueba que provoca un error al insertar la segunda línea de detalle y comprueba que tampoco queden guardadas la cabecera de la atención ni la primera línea.
+
 - **Próxima semana:** Probar la API con los usuarios de veterinario y recepción y registrar en Postman qué operaciones permite cada rol.
+
 - **IA:** Después de obtener un 40 % en la revisión de la semana 3, usé ChatGPT para comparar nuestro código con la pauta y los comentarios del profesor. Me ayudó a identificar qué ya funcionaba y qué nos faltaba en el panel de administración, los permisos y las sesiones. Con eso pudimos ordenar las correcciones del equipo. En mi parte también lo usé para aclarar dónde crear la prueba de rollback y cómo actualizar las rutas de la API.
 
-══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════ 
+
