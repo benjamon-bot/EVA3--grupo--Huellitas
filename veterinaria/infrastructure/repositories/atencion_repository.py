@@ -20,11 +20,7 @@ def _detalle(modelo):
     )
 
 
-def _atencion(modelo):
-    detalles = DetalleAtencionModel.objects.using(DB).filter(
-        atencion_id=modelo.id
-    ).order_by("servicio_id")
-
+def _atencion(modelo, detalles_repo):
     return Atencion(
         id=modelo.id,
         mascota_id=modelo.mascota_id,
@@ -33,20 +29,19 @@ def _atencion(modelo):
         diagnostico=modelo.diagnostico,
         total=modelo.total,
         estado=modelo.estado,
-        detalles=[_detalle(detalle) for detalle in detalles],
+        detalles=detalles_repo.listar_por_atencion(modelo.id),
     )
-
 
 class DjangoAtencionRepository(AtencionRepository):
     def listar(self):
         modelos = AtencionModel.objects.using(DB).order_by("-fecha")
-        return [_atencion(modelo) for modelo in modelos]
+        return [_atencion(modelo, self.detalles) for modelo in modelos]
 
     def obtener_por_id(self, atencion_id):
         modelo = AtencionModel.objects.using(DB).filter(
             id=atencion_id
         ).first()
-        return _atencion(modelo) if modelo else None
+        return _atencion(modelo, self.detalles) if modelo else None
 
     def existe_agendada_en_fecha(self, mascota_id, fecha):
         return AtencionModel.objects.using(DB).filter(
@@ -73,12 +68,8 @@ class DjangoAtencionRepository(AtencionRepository):
             cabecera = AtencionModel.objects.using(DB).create(**valores)
 
             for detalle in atencion.detalles:
-                DetalleAtencionModel.objects.using(DB).create(
-                    atencion_id=cabecera.id,
-                    servicio_id=detalle.servicio_id,
-                    cantidad=detalle.cantidad,
-                    precio_unitario=detalle.precio_unitario,
-                )
+                detalle.atencion_id = cabecera.id
+                self.detalles.guardar(detalle)
 
             cabecera.refresh_from_db(using=DB)
 
@@ -104,9 +95,7 @@ class DjangoAtencionRepository(AtencionRepository):
             cabecera = AtencionModel.objects.using(DB).select_for_update().filter(id=atencion_id).first()
             if cabecera is None or cabecera.estado != "AGENDADA":
                 raise CambioEstadoInvalidoError("Solo se elimina una atención agendada.")
-            DetalleAtencionModel.objects.using(DB).filter(
-                atencion_id=atencion_id
-            ).delete()
+            self.detalles.eliminar_por_atencion(atencion_id)
             borrados, _ = AtencionModel.objects.using(DB).filter(
                 id=atencion_id
             ).delete()
@@ -114,14 +103,20 @@ class DjangoAtencionRepository(AtencionRepository):
 
     def reemplazar_detalles(self, atencion):
         with transaction.atomic(using=DB):
-            cabecera = AtencionModel.objects.using(DB).select_for_update().get(id=atencion.id)
+            cabecera = AtencionModel.objects.using(DB).select_for_update().get(
+                id=atencion.id
+            )
             if cabecera.estado != "AGENDADA":
-                raise CambioEstadoInvalidoError("La atención ya cambió de estado.")
-            lineas = DetalleAtencionModel.objects.using(DB)
-            lineas.filter(atencion_id=atencion.id).delete()
+                raise CambioEstadoInvalidoError(
+                    "La atención ya cambió de estado."
+                )
+            self.detalles.eliminar_por_atencion(atencion.id)
             for item in atencion.detalles:
-                lineas.create(atencion_id=atencion.id, servicio_id=item.servicio_id,
-                              cantidad=item.cantidad, precio_unitario=item.precio_unitario)
+                item.atencion_id = atencion.id
+                self.detalles.guardar(item)
             cabecera.total = atencion.total
             cabecera.save(using=DB, update_fields=["total"])
             return self.obtener_por_id(atencion.id)
+
+    def __init__(self, detalles):
+        self.detalles = detalles

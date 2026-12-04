@@ -20,8 +20,9 @@ def get_servicio_repository():
 
 
 def get_atencion_repository():
-    return DjangoAtencionRepository()
-
+    return DjangoAtencionRepository(
+        get_detalle_atencion_repository()
+    )
 
 def get_detalle_atencion_repository():
     return DjangoDetalleAtencionRepository()

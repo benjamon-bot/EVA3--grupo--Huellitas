@@ -1,15 +1,16 @@
 """
-ROUTER DE BASES DE DATOS
---------------------------
-El proyecto usa DOS bases (ver DATABASES en settings.py):
-"default" -> SQLite local (db.sqlite3): las tablas internas de Django
-(usuarios, tokens, sesiones, admin, migraciones). Cada
-proyecto tiene la suya, en su propio computador.
-"negocio" -> Oracle (tu esquema en FreeSQL): SOLO las tablas del negocio
-(clientes, categorias, productos, ventas, detalle_venta).
-Este router manda los modelos de la app "clientes" a Oracle y todo lo
-demas a SQLite. Ademas impide que las migraciones creen o modifiquen
-tablas en Oracle: tu esquema queda exactamente como lo dejo el script.
+Router de bases de datos de Huellitas.
+
+default: SQLite.
+Almacena usuarios, grupos, permisos,
+sesiones y tokens de Django.
+
+negocio: Oracle.
+Almacena duenos, mascotas, servicios,
+atenciones y detalle_atencion.
+
+El router impide ejecutar migraciones
+sobre las tablas de Oracle.
 """
 APPS_NEGOCIO = {"veterinaria"}
 
