@@ -14,9 +14,14 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 - **Próxima semana:** Entidades de dominio, puertos, casos de uso, modelos y repositorios de las entidades maestras.
 - **IA:** No usé IA.
  
-### Integrante 2
- 
-(cada uno escribe su sección)
+### Nain
+
+- **Qué hice:** Creé la base del proyecto Django: `manage.py`, `requirements.txt`, el paquete `veterinaria_project` (settings, urls, asgi, wsgi) y la app `veterinaria` con su estructura inicial.
+- **Archivos:** `manage.py`, `requirements.txt`, `veterinaria_project/settings.py`, `veterinaria_project/urls.py`, `veterinaria_project/asgi.py`, `veterinaria_project/wsgi.py`, `veterinaria/admin.py`, `veterinaria/apps.py`, `veterinaria/models.py`, `veterinaria/tests.py`, `veterinaria/views.py`.
+- **Problema y cómo lo resolví:** En este commit se subieron por error archivos compilados (`.pyc` de `__pycache__`). Los saqué del repositorio en la semana 2.
+- **Próxima semana:** Entidad **dueños** en todas sus capas.
+- **IA:** [no use IA]
+
  
 ### Integrante 3
  
@@ -34,9 +39,15 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 - **Próxima semana:** Repositorio del detalle de atención, pruebas de las reglas de negocio y autenticación.
 - **IA:** No usé IA.
  
-### Integrante 2
- 
-(cada uno escribe su sección)
+## Semana 2 – Capas hexagonales de las entidades maestras
+
+### Nain
+
+- **Qué hice:** Programé la entidad **dueños** en todas sus capas: entidad de dominio, puerto del repositorio, casos de uso (listar, obtener, crear, actualizar y eliminar), modelo y repositorio. Los casos de uso validan que el RUT y el email no se repitan y no dejan eliminar un dueño que tenga mascotas. Creé también `exceptions.py` con las excepciones de la aplicación.
+- **Archivos:** `veterinaria/domain/entities/dueno.py`, `veterinaria/domain/repositories/dueno_repository.py`, `veterinaria/application/use_cases/dueno_use_cases.py`, `veterinaria/application/exceptions.py`, `veterinaria/infrastructure/models/dueno.py`, `veterinaria/infrastructure/repositories/dueno_repository.py`, `.env.example`.
+- **Problema y cómo lo resolví:** Subí `.env.example` con el usuario y la contraseña reales de la base de datos; lo corregí en la semana 3 dejándolos vacíos. También eliminé los `.pyc` que se habían subido en la semana 1. Además, `tiene_mascotas` depende del modelo de mascotas de un compañero, por eso lo importé dentro del método.
+- **Próxima semana:** Casos de uso y reglas de negocio de la atención.
+- **IA:** [no use IA]
  
 ### Integrante 3
  
@@ -62,9 +73,15 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 - **Próxima semana:** Dejar el backEnd terminado y corregir observaciones.
 - **IA:** No usé IA.
  
-### Integrante 2
- 
-(cada uno escribe su sección)
+### Nain
+
+**Commit 3 Nain** 
+
+- **Qué hice:** Programé la entidad principal **atención**. Creé el puerto del repositorio y los casos de uso (listar, obtener, crear, actualizar, cambiar estado y eliminar). En la entidad definí los estados y sus transiciones permitidas y mejoré el cálculo del total. Los casos de uso validan que la mascota exista, que no tenga otra atención agendada el mismo día, que haya al menos un detalle, que el servicio esté activo, que la cantidad sea mayor que cero y que el precio no sea negativo. Solo se puede eliminar una atención en estado AGENDADA. Agregué dos excepciones nuevas y limpié `.env.example`.
+- **Archivos:** `veterinaria/application/use_cases/atencion_use_cases.py` (nuevo), `veterinaria/application/use_cases/__init__.py`, `veterinaria/application/exceptions.py`, `veterinaria/domain/entities/atencion.py`, `veterinaria/domain/entities/detalle_atencion.py`, `veterinaria/domain/repositories/atencion_repository.py`, `.env.example`.
+- **Problema y cómo lo resolví:** Las credenciales reales de la base de datos habían quedado en `.env.example` desde la semana 2. Las eliminé y dejé las variables vacías.
+- **Próxima semana:** Rutas de la API.
+- **IA:** [se uso ia solo para verificar que todo este correcto]
  
 ### Integrante 3
  
@@ -109,8 +126,26 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 - **Problema y cómo lo resolví:** `git` no estaba disponible en la terminal (uso GitHub Desktop), así que borré las carpetas `__pycache__` y subí la eliminación como commit.
  
 ### Integrante 2
- 
-(cada uno escribe su sección)
+
+**Commit 4 Nain** (hash)
+
+- **Qué hice:** Creé las rutas de la API para dueños, mascotas, servicios y atenciones (listar/crear y detalle de cada una). En `veterinaria_project/urls.py` conecté esas rutas bajo `api/` y agregué las rutas de autenticación (`csrf`, `login`, `me` y `logout`) y `api/token/`.
+- **Archivos:** `veterinaria/adaptadores/urls.py` (nuevo), `veterinaria_project/urls.py`.
+- **Problema y cómo lo resolví:** Agregué `api/token/` sin necesitarlo, porque el login ya maneja el token con cookie. Lo quité en el commit siguiente.
+
+**Commit 4 de Nain (2)** (hash)
+
+- **Qué hice:** Agregué los permisos por rol, el manejo de errores de la API y el comando para crear los roles.
+  - `PermisoClinica`: veterinario tiene acceso total; recepción solo lee, crea atenciones y puede pasarlas a PAGADA.
+  - `errores.py`: traduce las excepciones a respuestas 404, 409 y 400.
+  - Comando `roles_huellitas`: crea los grupos veterinario y recepción y un usuario demo por cada uno.
+  - Autenticación: el login ahora valida CSRF y «quién soy» devuelve los roles.
+  - Configuración: `SECRET_KEY` y `DEBUG` salen de variables de entorno, `ALLOWED_HOSTS` quedó en `localhost`, el idioma pasó a `es-cl` y se conectó el manejador de errores.
+  - Fijé las versiones en `requirements.txt` y quité `api/token/`.
+- **Archivos:** `veterinaria/adaptadores/permisos.py`, `veterinaria/adaptadores/errores.py`, `veterinaria/management/commands/roles_huellitas.py`, `veterinaria_project/auth_views.py`, `veterinaria_project/settings.py`, `veterinaria_project/urls.py`, `requirements.txt`, `.env.example`.
+- **Problema y cómo lo resolví:** `SECRET_KEY` y `DEBUG` estaban escritos directamente en `settings.py`. Los pasé a variables de entorno y agregué ambas a `.env.example`.
+- **Próxima semana:** Probar la API con cada rol y corregir observaciones.
+- **IA:** [se uso ia para verificar que todo este correcto]
  
 ### Integrante 3
  
