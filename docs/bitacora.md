@@ -262,3 +262,11 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 
 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════ 
 
+
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+
+### Reporte del problema – Ingresos por servicio
+
+- En la revisión identificamos que faltaba consultar cuánto ingresó por cada servicio entre dos fechas. Para completarlo, debemos crear un caso de uso que sume los subtotales de las atenciones pagadas y los agrupe por servicio. Luego habilitaremos una ruta en la API y comprobaremos los resultados en Postman. 
+
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
