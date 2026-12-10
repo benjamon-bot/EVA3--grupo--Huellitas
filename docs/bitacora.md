@@ -270,3 +270,22 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 - En la revisión identificamos que faltaba consultar cuánto ingresó por cada servicio entre dos fechas. Para completarlo, debemos crear un caso de uso que sume los subtotales de las atenciones pagadas y los agrupe por servicio. Luego habilitaremos una ruta en la API y comprobaremos los resultados en Postman. 
 
 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+
+**Commit 5 de Benja**
+
+- **Qué hice:** Programé el endpoint de reporte del problema G02, «ingresos por servicio en un rango de fechas»: `GET /api/reportes/ingresos-por-servicio/?desde=AAAA-MM-DD&hasta=AAAA-MM-DD`. El cálculo vive en un caso de uso (`IngresosPorServicio`): considera solo las atenciones PAGADAS, toma el día en hora de Chile, suma los subtotales de las líneas por servicio y devuelve el nombre del servicio con sus ingresos. La vista valida las fechas con un serializer (`desde` y `hasta` obligatorias, y `hasta` no puede ser anterior a `desde`, respuesta 400) y usa `PermisoClinica`.
+- **Archivos:** `veterinaria/application/use_cases/reporte_use_cases.py` (nuevo), `veterinaria/adaptadores/views/reportes.py` (nuevo), `veterinaria/adaptadores/urls.py`.
+- **Pruebas:** En Postman: 200 con los datos del reporte, 400 si falta un parámetro o `hasta` es anterior a `desde`, y 401 sin sesión.
+- **Próxima semana:** Frontend React + Vite (Semana 6).
+- **IA:** use claude revisar su habia errores en el codigo
+
+
+
+
+
+
+
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
