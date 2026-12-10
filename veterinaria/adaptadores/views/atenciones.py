@@ -1,4 +1,6 @@
-from dataclasses import asdict
+from ..listados import pagina, contexto
+from ..serializers.salidas import AtencionSalida
+from rest_framework.exceptions import NotFound
 from rest_framework import viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -9,10 +11,7 @@ from veterinaria.application.use_cases.detalle_use_cases import ReemplazarDetall
 from veterinaria.infrastructure import di
 
 def salida(atencion):
-    datos = asdict(atencion)
-    for linea, detalle in zip(datos["detalles"], atencion.detalles):
-        linea["subtotal"] = str(detalle.subtotal)
-    return datos
+    return AtencionSalida(atencion, context=contexto(AtencionSalida)).data
 
 class AtencionViewSet(viewsets.ViewSet):
     permission_classes = [PermisoClinica]
@@ -20,7 +19,8 @@ class AtencionViewSet(viewsets.ViewSet):
 
     def list(self, request):
         caso = casos.ListarAtencionesUseCase(di.get_atencion_repository())
-        return Response([salida(a) for a in caso.ejecutar()])
+        return pagina(request, caso.ejecutar(), AtencionSalida,
+                      ("motivo", "diagnostico"), "estado")
 
     def retrieve(self, request, pk=None):
         caso = casos.ObtenerAtencionUseCase(di.get_atencion_repository())
@@ -57,7 +57,7 @@ class AtencionViewSet(viewsets.ViewSet):
         for detalle in salida(caso.ejecutar(pk))["detalles"]:
             if detalle["servicio_id"] == int(servicio_id):
                 return Response(detalle)
-        return Response({"detail": "Línea inexistente."}, status=404)
+        raise NotFound("Línea inexistente.")
 
     def destroy(self, request, pk=None):
         casos.EliminarAtencionUseCase(di.get_atencion_repository()).ejecutar(pk)

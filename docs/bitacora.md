@@ -282,10 +282,23 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 - **Próxima semana:** Frontend React + Vite (Semana 6).
 - **IA:** use claude revisar su habia errores en el codigo
 
-
-
-
-
-
-
 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+
+
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+### Semana 5 – Joaquín Villarroel
+
+**Problema.** Al consultar una atención, faltaban los nombres de la mascota, del dueño y de los servicios. Además, los listados devolvían todos los registros en una sola respuesta.
+
+**Cómo lo resolví.** En `serializers/salidas.py` agregué los serializers de salida para Dueño, Mascota, Servicio, Atención y Detalle de atención. Actualicé `views/maestras.py` y `views/atenciones.py` para usarlos. Ahora, al consultar una atención, se puede ver qué mascota fue atendida, quién es su dueño, qué servicios recibió y cuánto costó cada línea.
+
+En `listados.py` agregué la búsqueda por texto, los filtros y la paginación. Por ejemplo, en el listado de mascotas se puede buscar «Luna» por nombre y filtrar por la especie `GATO`.
+
+**Uso de IA.** Usé la IA para comparar mi código con el resultado esperado y revisar qué cambios me faltaban según la pauta de la semana 5.
+
+**Commit asociado:** `comit 7 de villarroel`.
+
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
