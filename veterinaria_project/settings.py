@@ -169,11 +169,7 @@ REST_FRAMEWORK = {
 # ------------------------------------------------------------------
 # CORS — orígenes de desarrollo típicos de React / Angular / Astro
 # ------------------------------------------------------------------
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000", # React (Create React App / Next.js)
-    "http://localhost:5173", # Astro / Vite (React, Vue, Svelte)
-    "http://localhost:4200", # Angular CLI
-]
+CORS_ALLOWED_ORIGINS = ["http://localhost:5173"]
 # Permite que el navegador envie/reciba cookies en peticiones CORS
 # (el frontend debe usar fetch con credentials: 'include')
 CORS_ALLOW_CREDENTIALS = True

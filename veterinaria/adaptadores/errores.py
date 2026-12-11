@@ -5,13 +5,27 @@ from veterinaria.application.exceptions import (
     NoEncontradoError, ReglaNegocioError, DuplicadoError,
 )
 
+
 def responder(exc, context):
+    def fallo(texto, codigo):
+        return Response({"mensaje": texto, "errores": {}}, status=codigo)
+
     if isinstance(exc, NoEncontradoError):
-        return Response({"detail": str(exc)}, status=404)
+        return fallo(str(exc), 404)
     if isinstance(exc, (DuplicadoError, ReglaNegocioError)):
-        return Response({"detail": str(exc)}, status=409)
+        return fallo(str(exc), 409)
     if isinstance(exc, IntegrityError):
-        return Response({"detail": "Conflicto de integridad."}, status=409)
+        return fallo("Conflicto de integridad.", 409)
     if isinstance(exc, DataError):
-        return Response({"detail": "Valor fuera de rango."}, status=400)
-    return exception_handler(exc, context)
+        return fallo("Valor fuera de rango.", 400)
+    respuesta = exception_handler(exc, context)
+    if respuesta is None:
+        return None
+    datos = respuesta.data
+    if isinstance(datos, dict) and "detail" in datos:
+        mensaje, campos = str(datos["detail"]), {}
+    else:
+        mensaje = "Revisa los campos enviados."
+        campos = datos if isinstance(datos, dict) else {"general": datos}
+    respuesta.data = {"mensaje": mensaje, "errores": campos}
+    return respuesta

@@ -284,7 +284,20 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 
 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
+### Nain
 
+**Mi commit**
+- `commit 6 nain`
+
+- **Qué hice:** Dejé lista la base de la API: revisé en `settings.py` Django REST Framework, CORS (con el origen `http://localhost:5173`), el middleware y la autenticación por token, y confirmé que las claves se leen del entorno. En el login conservé la validación CSRF y la cookie HttpOnly, y en `me` y `logout` quité la restricción exclusiva a cookie para que usen los métodos de autenticación de `settings.py`. Ajusté los permisos por rol: recepción puede agendar, cancelar y cobrar atenciones. Hice que los errores de la API respondan siempre en JSON con `mensaje` y `errores`. En las entradas agregué la validación del dígito verificador del RUT y rechacé fechas de nacimiento futuras.
+
+- **Archivos de mi commit:** `veterinaria_project/settings.py`, `veterinaria_project/auth_views.py`, `veterinaria/adaptadores/permisos.py`, `veterinaria/adaptadores/errores.py` y `veterinaria/adaptadores/serializers/entradas.py`.
+
+- **Problema y cómo lo resolví:** Las respuestas de error no tenían un formato único: unas llegaban como `detail` y el login devolvía otro mensaje. Unifiqué todo en `{"mensaje": ..., "errores": {...}}`, sin perder las cabeceras de autenticación de DRF. También el RUT solo se validaba por formato, así que agregué el cálculo del dígito verificador y usé el mismo formato, sin puntos, en todas las entradas.
+
+- **Próxima semana:** Ejecutar en Postman las pruebas del Anexo B con los usuarios de veterinario y recepción, y corregir lo que falle.
+
+- **IA:** [no use ia]
 
 
 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
