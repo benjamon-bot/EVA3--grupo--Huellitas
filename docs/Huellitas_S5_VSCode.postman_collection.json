@@ -1,0 +1,2143 @@
+{
+  "info": {
+    "name": "Huellitas S5 - VS Code",
+    "description": "Colecci\u00f3n base para las 17 pruebas del Anexo B de Semana 5. Ejecutar manualmente por orden, con Oracle de pr\u00e1ctica. Las contrase\u00f1as claveVet/claveRecep y tokenLocal se configuran en un entorno privado; no est\u00e1n en este archivo. Limpiar csrf y datos sensibles antes de exportar. Los resultados son esperados, no evidencia de ejecuci\u00f3n.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "613b3f47-e73c-4e0a-a177-707b6723863a"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "csrf",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "rutDemo",
+      "value": "22345678-2",
+      "type": "string"
+    },
+    {
+      "key": "prefijo",
+      "value": "S5",
+      "type": "string"
+    },
+    {
+      "key": "nombreConsulta",
+      "value": "Consulta",
+      "type": "string"
+    },
+    {
+      "key": "nombreVacuna",
+      "value": "Vacuna",
+      "type": "string"
+    },
+    {
+      "key": "nombreInactivo",
+      "value": "Prueba",
+      "type": "string"
+    },
+    {
+      "key": "fechaDemo",
+      "value": "2026-12-01",
+      "type": "string"
+    },
+    {
+      "key": "fechaR2",
+      "value": "2026-12-02",
+      "type": "string"
+    },
+    {
+      "key": "mascotaId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "consultaId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "vacunaId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "inactivoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "atencionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "claveIncorrecta",
+      "value": "clave-incorrecta-de-prueba",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Sesi\u00f3n de veterinario",
+      "description": "Limpiar cookies de localhost antes de comenzar. Seleccionar entorno privado con claveVet y claveRecep. Usar Postman Desktop y DEBUG=true en local.",
+      "item": [
+        {
+          "name": "01 Sin sesi\u00f3n",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/servicios/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "servicios",
+                ""
+              ]
+            },
+            "description": "Verificar sin token ni cookies de sesi\u00f3n.\nEsperado: HTTP 401."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", function () { pm.response.to.have.status(401); });"
+                ],
+                "id": "739b017c-9d0d-452e-b649-8d980c3c4c51"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "02 Obtener CSRF",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/csrf/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "csrf",
+                ""
+              ]
+            },
+            "description": "Conservar cookie csrftoken. Postman guarda la respuesta en csrf.\nEsperado: HTTP 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) { pm.collectionVariables.set(\"csrf\", pm.response.json().csrfToken); }"
+                ],
+                "id": "a0bae535-bbaf-43f1-879d-ba71352b6a7c"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "02 Login incorrecto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/login/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "login",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 400.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"demo_veterinario\",\n  \"password\": \"{{claveIncorrecta}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });"
+                ],
+                "id": "9d1010e2-c725-4f79-be65-09f1c7aa786b"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Login veterinario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/login/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "login",
+                ""
+              ]
+            },
+            "description": "La clave debe estar en un entorno privado activo. Revisar cookie auth_token.\nEsperado: HTTP 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"demo_veterinario\",\n  \"password\": \"{{claveVet}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ],
+                "id": "02e72307-1baf-4b71-a1e5-a4c8da8ef02f"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Ver rol veterinario",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/me/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "me",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Rol veterinario\", () => pm.expect(pm.response.json().roles).to.include(\"veterinario\"));"
+                ],
+                "id": "adf21a9e-23e3-43ae-8371-2f6b5431bc31"
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 Maestros",
+      "description": "Solo ejecutar sobre una base de pr\u00e1ctica autorizada. El RUT del ejemplo original ya existe en el SQL de muestra; se usa un RUT de prueba alternativo. En otra ejecuci\u00f3n usar RUT, prefijo y nombres libres.",
+      "item": [
+        {
+          "name": "04 Crear due\u00f1o",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/duenos/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "duenos",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 201.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rut\": \"{{rutDemo}}\",\n  \"nombre\": \"Ana S5\",\n  \"email\": \"ana.s5@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });"
+                ],
+                "id": "ec642025-9426-443f-8961-5986a17ae01e"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "04 Crear mascota",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/mascotas/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "mascotas",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 201.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rut_dueno\": \"{{rutDemo}}\",\n  \"nombre\": \"Luna\",\n  \"especie\": \"GATO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"mascotaId\", pm.response.json().id); }"
+                ],
+                "id": "535481eb-870e-43f1-8ab0-c35513b78ba1"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "04 Crear Consulta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/servicios/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "servicios",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 201.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"{{prefijo}}A\",\n  \"nombre\": \"{{nombreConsulta}}\",\n  \"precio\": \"15000.00\",\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"consultaId\", pm.response.json().id); }"
+                ],
+                "id": "57636376-2c9f-436e-a546-c6914a94ff29"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "04 Crear Vacuna",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/servicios/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "servicios",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 201.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"{{prefijo}}B\",\n  \"nombre\": \"{{nombreVacuna}}\",\n  \"precio\": \"20000.00\",\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"vacunaId\", pm.response.json().id); }"
+                ],
+                "id": "f5a35b37-1fc3-483a-b825-419f3d3c6111"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "04 Crear servicio inactivo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/servicios/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "servicios",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 201.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"{{prefijo}}C\",\n  \"nombre\": \"{{nombreInactivo}}\",\n  \"precio\": \"1000.00\",\n  \"activo\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"inactivoId\", pm.response.json().id); }"
+                ],
+                "id": "5b571ce2-a4df-49c3-bf75-391dd3aff1a8"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "05 RUT inv\u00e1lido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/duenos/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "duenos",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 400.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rut\": \"12345678-4\",\n  \"nombre\": \"Ana\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Error de RUT\", () => pm.expect(pm.response.json().errores).to.have.property(\"rut\"));"
+                ],
+                "id": "ce91e9e4-45f9-4ae5-a14d-0fa969f9b4d1"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "06 Servicio duplicado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/servicios/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "servicios",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"{{prefijo}}A\",\n  \"nombre\": \"{{nombreConsulta}}\",\n  \"precio\": \"15000.00\",\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", function () { pm.response.to.have.status(409); });"
+                ],
+                "id": "b9db835f-7fb9-452f-aa05-cfccc7dfdfdc"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "07 Mascota inexistente",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/mascotas/99999999/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "mascotas",
+                "99999999",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 404."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });"
+                ],
+                "id": "ad494431-5219-414c-8a76-842493724036"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "08 B\u00fasqueda y p\u00e1gina 2",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/servicios/?buscar={{prefijo}}&activo=true&tamano=1&page=2",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "servicios",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "buscar",
+                  "value": "{{prefijo}}"
+                },
+                {
+                  "key": "activo",
+                  "value": "true"
+                },
+                {
+                  "key": "tamano",
+                  "value": "1"
+                },
+                {
+                  "key": "page",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "\nEsperado: HTTP 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"P\u00e1gina con un resultado\", () => pm.expect(pm.response.json().results).to.have.lengthOf(1));"
+                ],
+                "id": "af6fe77c-f6e3-4831-883b-aa10092b5012"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "09 Modificar raza",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/mascotas/{{mascotaId}}/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "mascotas",
+                "{{mascotaId}}",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"raza\": \"Mixta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ],
+                "id": "d88fe5f7-fe8e-415b-bbb8-0a7f9c148aa7"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "10 Due\u00f1o con mascota: no borrar",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/duenos/{{rutDemo}}/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "duenos",
+                "{{rutDemo}}",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 409."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", function () { pm.response.to.have.status(409); });"
+                ],
+                "id": "923165da-7d13-49d5-83ac-53079f9728c7"
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 Atenciones y reglas",
+      "description": "Ejecutar en orden antes de cobrar. Los IDs se obtienen de las creaciones exitosas.",
+      "item": [
+        {
+          "name": "11 Crear atenci\u00f3n con dos detalles",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/atenciones/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "atenciones",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 201.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mascota_id\": {{mascotaId}},\n  \"fecha\": \"{{fechaDemo}}T10:00:00-03:00\",\n  \"motivo\": \"Control\",\n  \"detalles\": [\n    {\"servicio_id\": {{consultaId}}, \"cantidad\": 1},\n    {\"servicio_id\": {{vacunaId}}, \"cantidad\": 2}\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"atencionId\", pm.response.json().id); }",
+                  "pm.test(\"Dos detalles y total 55000\", () => { const d=pm.response.json(); pm.expect(d.detalles).to.have.lengthOf(2); pm.expect(Number(d.total)).to.eql(55000); pm.expect(d.estado).to.eql(\"AGENDADA\"); });"
+                ],
+                "id": "091b9a07-f0d3-4051-9020-ea226c34d330"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Consultar detalles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/atenciones/{{atencionId}}/detalles/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "atenciones",
+                "{{atencionId}}",
+                "detalles",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ],
+                "id": "d042764e-1229-460d-a0ae-f2811cd8322f"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "12 R1 Atenci\u00f3n duplicada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/atenciones/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "atenciones",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mascota_id\": {{mascotaId}},\n  \"fecha\": \"{{fechaDemo}}T10:00:00-03:00\",\n  \"motivo\": \"Control\",\n  \"detalles\": [\n    {\"servicio_id\": {{consultaId}}, \"cantidad\": 1},\n    {\"servicio_id\": {{vacunaId}}, \"cantidad\": 2}\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", function () { pm.response.to.have.status(409); });"
+                ],
+                "id": "3a40076a-6743-4a1b-8fed-0701325ef85e"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "12 R2 Servicio inactivo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/atenciones/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "atenciones",
+                ""
+              ]
+            },
+            "description": "Usar una fecha distinta de fechaDemo.\nEsperado: HTTP 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"mascota_id\": {{mascotaId}}, \"fecha\":\"{{fechaR2}}T10:00:00-03:00\",\"motivo\":\"Prueba R2\",\"detalles\":[{\"servicio_id\": {{inactivoId}}, \"cantidad\":1}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", function () { pm.response.to.have.status(409); });"
+                ],
+                "id": "c7430a19-0c43-4955-b0e6-7a29f31425da"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "12 R3 Due\u00f1o protegido",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/duenos/{{rutDemo}}/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "duenos",
+                "{{rutDemo}}",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 409."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", function () { pm.response.to.have.status(409); });"
+                ],
+                "id": "228160c7-a6c6-4658-b952-67994309a5f5"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "12 R3 Mascota protegida",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/mascotas/{{mascotaId}}/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "mascotas",
+                "{{mascotaId}}",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 409."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", function () { pm.response.to.have.status(409); });"
+                ],
+                "id": "7f1be936-9e7d-434a-920c-9a7020bad8c2"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "13 Salto prohibido a PAGADA",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/atenciones/{{atencionId}}/estado/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "atenciones",
+                "{{atencionId}}",
+                "estado",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"PAGADA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", function () { pm.response.to.have.status(409); });"
+                ],
+                "id": "5a4da09b-e908-45fb-b606-3ee36013f4a1"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "13 Marcar REALIZADA",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/atenciones/{{atencionId}}/estado/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "atenciones",
+                "{{atencionId}}",
+                "estado",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"REALIZADA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ],
+                "id": "96e06ead-e584-4bb4-a944-e7b401651d10"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Cerrar sesi\u00f3n veterinario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/logout/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "logout",
+                ""
+              ]
+            },
+            "description": "Invalida el token de esta sesi\u00f3n y borra la cookie auth_token.\nEsperado: HTTP 204."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", function () { pm.response.to.have.status(204); });"
+                ],
+                "id": "ae93df44-b223-44ce-a824-6aeecac8e5c0"
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 Recepci\u00f3n, cobro y reporte",
+      "description": "Recepci\u00f3n puede leer reportes y cobrar una atenci\u00f3n realizada, pero no cambiar el precio.",
+      "item": [
+        {
+          "name": "Obtener nuevo CSRF",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/csrf/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "csrf",
+                ""
+              ]
+            },
+            "description": "Conservar cookie csrftoken. Postman guarda la respuesta en csrf.\nEsperado: HTTP 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) { pm.collectionVariables.set(\"csrf\", pm.response.json().csrfToken); }"
+                ],
+                "id": "4fc800d0-d153-4b58-b97d-fbdd14023d9f"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Login recepcion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/login/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "login",
+                ""
+              ]
+            },
+            "description": "La clave debe estar en un entorno privado activo. Revisar cookie auth_token.\nEsperado: HTTP 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"demo_recepcion\",\n  \"password\": \"{{claveRecep}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ],
+                "id": "2003dc23-0d04-4b31-8793-91d8f5d9a311"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Ver rol recepcion",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/me/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "me",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Rol recepcion\", () => pm.expect(pm.response.json().roles).to.include(\"recepcion\"));"
+                ],
+                "id": "aa01b7e9-cd40-494e-8503-274c7d773552"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "14 Recepci\u00f3n no cambia precio",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/servicios/{{consultaId}}/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "servicios",
+                "{{consultaId}}",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 403.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"precio\": \"1.00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", function () { pm.response.to.have.status(403); });"
+                ],
+                "id": "aebfa73d-a524-4e3a-b1d3-55c8aecea78a"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Cobrar atenci\u00f3n",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/atenciones/{{atencionId}}/estado/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "atenciones",
+                "{{atencionId}}",
+                "estado",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"PAGADA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ],
+                "id": "7c5bff3c-53d6-4600-9b5a-757461c23a37"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "16 Ingresos por servicio (Benja)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/reportes/ingresos-por-servicio/?desde={{fechaDemo}}&hasta={{fechaDemo}}",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "reportes",
+                "ingresos-por-servicio",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "{{fechaDemo}}"
+                },
+                {
+                  "key": "hasta",
+                  "value": "{{fechaDemo}}"
+                }
+              ]
+            },
+            "description": "Revisar Consulta 15000 y Vacuna 40000, si solo esta atenci\u00f3n usa los nuevos servicios en la fecha.\nEsperado: HTTP 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Montos de los servicios creados\", () => {",
+                  " const filas = pm.response.json();",
+                  " const c = filas.find(f => String(f.servicio_id) === String(pm.collectionVariables.get(\"consultaId\")));",
+                  " const v = filas.find(f => String(f.servicio_id) === String(pm.collectionVariables.get(\"vacunaId\")));",
+                  " pm.expect(c, \"Consulta\").to.exist;",
+                  " pm.expect(v, \"Vacuna\").to.exist;",
+                  " pm.expect(Number(c.ingresos)).to.eql(15000);",
+                  " pm.expect(Number(v.ingresos)).to.eql(40000);",
+                  "});"
+                ],
+                "id": "fd3384d4-4d53-4555-a43b-2769a658487d"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Reporte rango invertido",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/reportes/ingresos-por-servicio/?desde={{fechaR2}}&hasta={{fechaDemo}}",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "reportes",
+                "ingresos-por-servicio",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "{{fechaR2}}"
+                },
+                {
+                  "key": "hasta",
+                  "value": "{{fechaDemo}}"
+                }
+              ]
+            },
+            "description": "\nEsperado: HTTP 400."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });"
+                ],
+                "id": "2113f3b6-5eeb-4daa-bba5-13a6e0adbb82"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Reporte sin hasta",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/reportes/ingresos-por-servicio/?desde={{fechaDemo}}",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "reportes",
+                "ingresos-por-servicio",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "{{fechaDemo}}"
+                }
+              ]
+            },
+            "description": "\nEsperado: HTTP 400."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });"
+                ],
+                "id": "858a7526-c398-4afa-8df2-3c306699e73c"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Cerrar sesi\u00f3n recepci\u00f3n",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/logout/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "logout",
+                ""
+              ]
+            },
+            "description": "Invalida el token de esta sesi\u00f3n y borra la cookie auth_token.\nEsperado: HTTP 204."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", function () { pm.response.to.have.status(204); });"
+                ],
+                "id": "18b0ebfb-e5e3-4522-acd2-3917324d9f1b"
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05 Veterinario: eliminaci\u00f3n y cierre",
+      "description": "Eliminar solo el servicio inactivo creado en esta prueba, despu\u00e9s de que R2 fue rechazado.",
+      "item": [
+        {
+          "name": "Obtener CSRF",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/csrf/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "csrf",
+                ""
+              ]
+            },
+            "description": "Conservar cookie csrftoken. Postman guarda la respuesta en csrf.\nEsperado: HTTP 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) { pm.collectionVariables.set(\"csrf\", pm.response.json().csrfToken); }"
+                ],
+                "id": "987dabff-79aa-4da3-b202-e408a58da345"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Login veterinario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/login/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "login",
+                ""
+              ]
+            },
+            "description": "La clave debe estar en un entorno privado activo. Revisar cookie auth_token.\nEsperado: HTTP 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"demo_veterinario\",\n  \"password\": \"{{claveVet}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ],
+                "id": "c51eb713-560e-42cb-b1e1-7d85832bfe55"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Ver rol veterinario",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/me/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "me",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Rol veterinario\", () => pm.expect(pm.response.json().roles).to.include(\"veterinario\"));"
+                ],
+                "id": "699e83e5-1574-49f6-ba65-5e257cb613b0"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "15 Eliminar servicio S5C libre",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/servicios/{{inactivoId}}/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "servicios",
+                "{{inactivoId}}",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 204."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", function () { pm.response.to.have.status(204); });"
+                ],
+                "id": "33aed251-48fa-41e6-ab8a-f92170c05dd5"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "17 Cerrar sesi\u00f3n final",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/logout/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "logout",
+                ""
+              ]
+            },
+            "description": "Invalida el token de esta sesi\u00f3n y borra la cookie auth_token.\nEsperado: HTTP 204."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", function () { pm.response.to.have.status(204); });"
+                ],
+                "id": "2994af92-4532-46e6-a78b-a178296ec3e0"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "17 Consultar sin sesi\u00f3n",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/servicios/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "servicios",
+                ""
+              ]
+            },
+            "description": "\nEsperado: HTTP 401."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", function () { pm.response.to.have.status(401); });"
+                ],
+                "id": "c8ac65a6-3a1e-4acf-afd7-4c59ae8a0af9"
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "06 Opcional: autenticaci\u00f3n por encabezado",
+      "description": "Ejecutar por separado, sin cookies. En consola Django generar token del usuario demo_veterinario despu\u00e9s del logout; guardarlo en el entorno privado como tokenLocal. Eliminarlo de dicho entorno al terminar.",
+      "item": [
+        {
+          "name": "Ver usuario con token",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{tokenLocal}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/me/",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "me",
+                ""
+              ]
+            },
+            "description": "Sin cookies. No usar Bearer.\nEsperado: HTTP 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ],
+                "id": "244c8983-7bd9-4147-8f85-ea9ea6482f8b"
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    }
+  ]
+}

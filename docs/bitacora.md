@@ -276,11 +276,17 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 
 **Commit 5 de Benja**
 
-- **Qué hice:** Programé el endpoint de reporte del problema G02, «ingresos por servicio en un rango de fechas»: `GET /api/reportes/ingresos-por-servicio/?desde=AAAA-MM-DD&hasta=AAAA-MM-DD`. El cálculo vive en un caso de uso (`IngresosPorServicio`): considera solo las atenciones PAGADAS, toma el día en hora de Chile, suma los subtotales de las líneas por servicio y devuelve el nombre del servicio con sus ingresos. La vista valida las fechas con un serializer (`desde` y `hasta` obligatorias, y `hasta` no puede ser anterior a `desde`, respuesta 400) y usa `PermisoClinica`.
-- **Archivos:** `veterinaria/application/use_cases/reporte_use_cases.py` (nuevo), `veterinaria/adaptadores/views/reportes.py` (nuevo), `veterinaria/adaptadores/urls.py`.
-- **Pruebas:** En Postman: 200 con los datos del reporte, 400 si falta un parámetro o `hasta` es anterior a `desde`, y 401 sin sesión.
+- **Qué hice:** Programé el endpoint de reporte del problema G02, «ingresos por servicio en un rango de fechas»: `GET /api/reportes/ingresos-por-servicio/?desde=AAAA-MM-DD&hasta=AAAA-MM-DD`. El cálculo vive en el caso de uso `IngresosPorServicio`, que considera solo las atenciones PAGADAS, toma el día en hora de Chile, suma los subtotales de las líneas por servicio y devuelve su nombre con los ingresos correspondientes. La vista valida las fechas mediante un serializer y utiliza `PermisoClinica`. Además, incorporé una colección Postman en formato JSON con 41 peticiones organizadas en seis carpetas, incluyendo autenticación, operaciones CRUD, reglas de negocio, permisos por rol y reporte de ingresos, según las pruebas del Anexo B.
+
+- **Archivos:** `veterinaria/application/use_cases/reporte_use_cases.py` (nuevo), `veterinaria/adaptadores/views/reportes.py` (nuevo), `veterinaria/adaptadores/urls.py` (modificado), `docs/Huellitas_S5.postman_collection.json` (nuevo).
+
+- **Problemas y soluciones:** Tuve problemas con la configuración de `SECRET_KEY` de Django y la importación de la colección en la extensión de Postman para Visual Studio Code. Generé una clave secreta local y utilicé una versión del JSON con una estructura compatible con la extensión.
+
+- **Pruebas:** Realicé pruebas de autenticación y del reporte de ingresos mediante Postman, comprobando los códigos de respuesta HTTP 200, 400 y 401.
+
 - **Próxima semana:** Frontend React + Vite (Semana 6).
-- **IA:** use claude revisar su habia errores en el codigo
+
+- **IA:** Utilicé Claude para revisar si había errores en el código y ChatGPT como apoyo para generar la colección JSON, configurar Postman y solucionar problemas de importación y autenticación.
 
 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
