@@ -1,0 +1,16 @@
+{
+  "CC-004": {
+    "occurrences": 6,
+    "confidence": 1,
+    "mastered_explicitly": false,
+    "first_seen": "2026-12-16T17:25:21.230Z",
+    "last_seen": "2026-12-16T17:27:26.980Z"
+  },
+  "ASYNC-001": {
+    "occurrences": 1,
+    "confidence": 1,
+    "mastered_explicitly": false,
+    "first_seen": "2026-12-16T17:27:26.979Z",
+    "last_seen": "2026-12-16T17:27:26.979Z"
+  }
+}
