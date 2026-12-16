@@ -321,3 +321,16 @@ En `listados.py` agregué la búsqueda por texto, los filtros y la paginación. 
 **Commit asociado:** `comit 7 de villarroel`.
 
 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+**Commit 6 de Benja — Semana 6 (16/12/2026)**
+
+- **Qué hice:** Implementé el frontend de la gestión de atenciones veterinarias utilizando React y Vite. Desarrollé el listado de atenciones, la visualización de sus detalles y un formulario para registrar nuevas atenciones con múltiples servicios, permitiendo agregar y quitar líneas, modificar cantidades y calcular automáticamente los subtotales y el total estimado. También implementé los cambios de estado según el rol del usuario y la interfaz del reporte de ingresos por servicio, conectándola con el endpoint desarrollado durante la Semana 5.
+
+- **Archivos:** `frontend/src/Atenciones.jsx` (nuevo), `frontend/src/Nueva.jsx` (nuevo), `frontend/src/Reporte.jsx` (nuevo).
+
+- **Problemas y soluciones:** Durante la instalación de las dependencias con pnpm se presentaron problemas por la ausencia del archivo de bloqueo y la restricción de ejecución de scripts de esbuild. Logré levantar el frontend utilizando pnpm. También identifiqué que los errores HTTP 500 durante las consultas se debían al bloqueo de la cuenta de Oracle (ORA-28000).
+
+- **Pruebas:** Comprobé el funcionamiento del frontend, la conexión con el backend de Django, el inicio de sesión con demo_veterinario y el reconocimiento de su rol.
+
+- **IA:** Utilicé ChatGPT para revisar la implementación de los componentes de React, resolver problemas relacionados con la instalación de dependencias mediante pnpm e identificar la causa de los errores de conexión con Oracle.
