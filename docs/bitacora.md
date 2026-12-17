@@ -334,3 +334,19 @@ En `listados.py` agregué la búsqueda por texto, los filtros y la paginación. 
 - **Pruebas:** Comprobé el funcionamiento del frontend, la conexión con el backend de Django, el inicio de sesión con demo_veterinario y el reconocimiento de su rol.
 
 - **IA:** Utilicé ChatGPT para revisar la implementación de los componentes de React, resolver problemas relacionados con la instalación de dependencias mediante pnpm e identificar la causa de los errores de conexión con Oracle.
+
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+
+**Commit 6 de Naín — Semana 6 **
+
+- **Qué hice:** Armé la base del frontend en React con Vite y todo lo que une la aplicación con Django. Implementé el inicio de sesión con cookie HttpOnly y CSRF, la recuperación de la sesión al recargar y el cierre de sesión. Controlé las rutas con `#/`, de modo que las pantallas privadas redirigen al login si no hay sesión. El menú y las acciones visibles dependen del rol del usuario (veterinario o recepción). Centralicé las peticiones al backend en un solo módulo, que maneja cookies, CSRF y los errores de la API, y creé los avisos compartidos de carga, éxito y error, junto con el formato de dinero chileno. También definí los estilos generales de las pantallas.
+
+- **Archivos:** `frontend/package.json` (nuevo), `frontend/package-lock.json` (nuevo, generado por npm), `frontend/index.html` (nuevo), `frontend/.env.example` (nuevo), `frontend/.gitignore` (nuevo), `frontend/src/api.js` (nuevo), `frontend/src/comun.jsx` (nuevo), `frontend/src/main.jsx` (nuevo), `frontend/src/estilos.css` (nuevo).
+
+- **Problemas y soluciones:** Como el token viaja en una cookie HttpOnly, JavaScript no puede leerlo. Para saber si había sesión, la aplicación consulta `auth/me/` al cargar y muestra «Recuperando sesión...» mientras responde. Cuando cualquier petición devuelve 401, `api.js` avisa y se vuelve al login. Para evitar rechazos de Django, cada petición que escribe pide primero el token CSRF y lo envía en `X-CSRFToken`. Fijé el puerto 5173 con `strictPort`, para que coincida con CORS y CSRF del backend.
+
+- **Pruebas:**. Por ejemplo: abrir `#/reporte` sin sesión, entrar con `demo_veterinario`, recargar con F5 y ver que sigue la sesión, salir y comprobar que las rutas privadas se bloquean, entrar con `demo_recepcion` y ver que se ocultan las acciones de veterinario, y ejecutar `npm run build`.
+
+- **IA:** [no se uso]
+
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
