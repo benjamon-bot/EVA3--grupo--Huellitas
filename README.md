@@ -1,15 +1,22 @@
-
 # Huellitas – Clínica veterinaria (G02)
 
-Proyecto Final Back End, INACAP 2026. API con arquitectura hexagonal usando Django 5.2, Django REST Framework y Oracle 26ai (FreeSQL).
+## 1. Requisitos
 
-## Requisitos
+- Python 3.12 o superior.
+- Git.
+- Cuenta en Oracle FreeSQL.
+- Node.js 22 o 24 y npm.
 
-Python 3.12 o superior, Git, una cuenta en FreeSQL y (opcional) SQL Developer.
+## 2. Instalación del backend
 
-## Instalación desde cero
+### Paso 1. Clonar el repositorio
 
-1. Clonar el repositorio y crear el entorno virtual:
+```powershell
+git clone https://github.com/benjamon-bot/EVA3--grupo--Huellitas.git
+cd EVA3--grupo--Huellitas
+```
+
+### Paso 2. Crear el entorno virtual e instalar dependencias
 
 ```powershell
 python -m venv entorno
@@ -17,77 +24,142 @@ python -m venv entorno
 pip install -r requirements.txt
 ```
 
-Si PowerShell bloquea la activación, ejecutar `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` y repetir.
-
-2. Crear el archivo `.env` **copiando** el ejemplo (no renombrarlo):
+### Paso 3. Configurar las variables de entorno
 
 ```powershell
-copy .env.example .env
+Copy-Item .env.example .env
 ```
 
-Completar `SECRET_KEY`, `DB_SERVICE`, `DB_USER` y `DB_PASSWORD` con los datos propios. Para desarrollo local poner `DEBUG=true`. El `.env` nunca se sube al repositorio.
+Completar `DB_HOST`, `DB_PORT`, `SECRET_KEY`, `DB_SERVICE`, `DB_USER` y `DB_PASSWORD` con los datos propios.
 
-3. Crear las tablas en el esquema Oracle propio, ejecutando en este orden `sql/01_crear_tablas.sql` y luego `sql/02_datos_ejemplo.sql`. Atención: el script 01 borra las tablas anteriores.
+Para desarrollo local utilizar `DEBUG=true`.
 
-4. Probar la conexión a Oracle:
+El archivo `.env` contiene credenciales privadas y no debe subirse al repositorio.
+
+### Paso 4. Crear la base de datos en Oracle
+
+Ejecutar los siguientes scripts en SQL Developer o FreeSQL, respetando el orden.
+
+1. `sql/01_crear_tablas.sql`
+2. `sql/02_datos_ejemplo.sql`
+
+El primer script elimina las tablas anteriores y crea las nuevas. El segundo inserta los datos de ejemplo.
+
+### Paso 5. Configurar Django
 
 ```powershell
-python manage.py check --database negocio
-```
-
-5. Crear la base interna de Django (SQLite) y el superusuario:
-
-```powershell
+python manage.py check
 python manage.py migrate
 python manage.py createsuperuser
-```
-
-6. Crear los grupos (roles) y los usuarios de prueba. El comando pide una contraseña local para cada usuario:
-
-```powershell
 python manage.py roles_huellitas
 ```
 
-7. Levantar el servidor:
+Las migraciones crean las tablas internas de Django en SQLite. El comando `roles_huellitas` crea los grupos y usuarios de prueba.
+
+### Paso 6. Ejecutar el backend
 
 ```powershell
 python manage.py runserver
 ```
 
-Panel de administración: http://127.0.0.1:8000/admin/ · API: http://127.0.0.1:8000/api/
+- Administración: http://localhost:8000/admin/
+- API: http://localhost:8000/api/
 
-## Usuarios de prueba
+## 3. Instalación del frontend
 
-| Usuario | Rol (grupo) | Qué puede hacer |
+Con Django funcionando, abrir otra terminal en la raíz del proyecto.
+
+```powershell
+cd frontend
+Copy-Item .env.example .env
+npm ci
+npm run dev
+```
+
+El archivo `frontend/.env` debe contener:
+
+```env
+VITE_API_URL=http://localhost:8000/api
+```
+
+Abrir http://localhost:5173 en el navegador.
+
+Utilizar localhost en ambos servidores para el correcto funcionamiento de las cookies y CORS.
+
+Consultar también el [README del frontend](frontend/README.md).
+
+## 4. Usuarios de prueba
+
+| Usuario | Rol | Permisos |
 |---|---|---|
-| superusuario (el que cree cada integrante) | superusuario | Todo |
-| demo_veterinario | veterinario | Todo |
-| demo_recepcion | recepcion | Ver todo, crear y editar dueños y mascotas, agendar atenciones, cobrar y cancelar. No elimina, no cambia servicios ni precios, no marca atenciones como realizadas |
+| demo_veterinario | veterinario | Administración completa del sistema |
+| demo_recepcion | recepcion | Consultar información, crear y editar dueños y mascotas, agendar, cancelar y cobrar atenciones |
 
-Las contraseñas de los usuarios demo son las que cada integrante escribe al ejecutar `roles_huellitas`; no se guardan en el repositorio.
+El usuario de recepción no puede eliminar registros, modificar servicios o precios ni marcar atenciones como realizadas.
 
-## Arquitectura
+Las contraseñas se configuran localmente mediante el comando `python manage.py roles_huellitas`.
 
-Cuatro capas, con las importaciones apuntando hacia el centro: `domain` (entidades y puertos), `application` (casos de uso y excepciones de negocio), `infrastructure` (modelos Django, repositorios y `di.py`) y `adaptadores` (vistas, serializers, permisos y traducción de errores a HTTP). Las tablas del negocio viven en Oracle con modelos `managed = False`; lo interno de Django (usuarios, tokens, sesiones) vive en SQLite, separado por un router.
+Ambos usuarios pueden iniciar sesión desde el frontend.
 
-## Reglas de negocio
+## 5. Reglas de negocio
 
-- **R1:** una mascota no puede tener dos atenciones AGENDADAS el mismo día (el día se calcula en hora de Chile y se revisa bloqueando la fila de la mascota para evitar carreras).
-- **R2:** solo se agregan servicios activos, y el total de la atención se recalcula siempre desde el detalle.
-- **R3:** no se elimina un dueño que tiene mascotas ni una mascota que tiene atenciones.
+### R1 – Atenciones duplicadas
 
-Estados de la atención: AGENDADA → REALIZADA → PAGADA, y AGENDADA → CANCELADA. Solo se puede eliminar una atención en estado AGENDADA.
+Una mascota no puede tener dos atenciones en estado AGENDADA durante el mismo día.
 
-## Endpoints principales
+### R2 – Servicios activos y cálculo del total
 
-| Método y ruta | Descripción |
-|---|---|
-| GET /api/auth/csrf/ | Entrega el token CSRF |
-| POST /api/auth/login/ | Inicia sesión (cookie HttpOnly) |
-| GET /api/auth/me/ | Usuario y roles de la sesión |
-| POST /api/auth/logout/ | Cierra sesión |
-| /api/duenos/, /api/mascotas/, /api/servicios/ | CRUD de las entidades maestras |
-| /api/atenciones/ | Listar, ver, crear (con detalle) y eliminar atenciones |
-| PATCH /api/atenciones/ID/estado/ | Cambiar el estado |
-| GET y PUT /api/atenciones/ID/detalles/ | Ver o reemplazar las líneas de detalle |
+Solo se pueden agregar servicios activos a una atención. El total se calcula automáticamente sumando los subtotales de sus detalles.
 
+- Subtotal = cantidad × precio unitario.
+- Total = suma de los subtotales.
+
+### R3 – Eliminación protegida
+
+No se puede eliminar un dueño que tenga mascotas registradas ni una mascota que tenga atenciones asociadas.
+
+### Estados de las atenciones
+
+Las transiciones permitidas son:
+
+- AGENDADA → REALIZADA → PAGADA.
+- AGENDADA → CANCELADA.
+
+Solo se pueden eliminar atenciones en estado AGENDADA.
+
+## 6. Reporte de ingresos por servicio
+
+El sistema permite consultar los ingresos generados por cada servicio veterinario dentro de un rango de fechas.
+
+El caso de uso `IngresosPorServicio` considera únicamente las atenciones en estado PAGADA, agrupa los detalles por servicio y suma sus subtotales.
+
+El cálculo utiliza la fecha de atención en la zona horaria de Chile e incluye ambas fechas seleccionadas.
+
+### Consulta desde la API
+
+```http
+GET /api/reportes/ingresos-por-servicio/?desde=2026-12-01&hasta=2026-12-31
+```
+
+### Consulta desde el frontend
+
+1. Iniciar sesión.
+2. Ingresar a la sección Ingresos.
+3. Seleccionar la fecha de inicio y término.
+4. Presionar Consultar.
+
+### Ejemplo de resultado
+
+| Servicio | Ingresos |
+|---|---:|
+| Consulta | $15.000 |
+| Vacuna | $40.000 |
+| Total | $55.000 |
+
+## 7. Colección de Postman
+
+La colección con las pruebas de autenticación, operaciones CRUD, permisos, reglas de negocio y reporte se encuentra en:
+
+`docs/Huellitas_S5_VSCode.postman_collection.json`
+
+Para utilizarla, importar el archivo en Postman con el servidor Django en ejecución y configurar las credenciales locales.

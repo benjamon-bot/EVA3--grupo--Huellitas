@@ -375,7 +375,29 @@ En `listados.py` agregué la búsqueda por texto, los filtros y la paginación. 
 **Uso de IA**
 - Utilicé la IA para revisar errores, comparar mi código con el resultado esperado y entender cómo conectar los componentes de React con la API de Django. Adapté los formularios, filtros y listados según las necesidades de nuestro proyecto.
 
-**Próxima semana**
-- Revisar el funcionamiento completo del proyecto, corregir posibles errores y preparar la presentación y defensa individual, repasando el flujo de las peticiones entre el frontend, backend y la base de datos.
+
+### Actualización Semana 6 – Joaquín Villarroel
+
+**Mi commit**
+- `comit 9 de villarroel`
+
+**Qué hice**
+- Actualicé el README principal según las observaciones del profesor.
+- Agregué las instrucciones de instalación y ejecución del frontend.
+- Documenté los usuarios de prueba y sus respectivos permisos.
+- Incorporé la explicación del reporte de ingresos por servicio, incluyendo su funcionamiento y un ejemplo de resultado.
+- Creé el README del frontend.
+- Generé el archivo package-lock.json mediante npm install.
+
+**Archivos modificados y creados**
+- `README.md`
+- `frontend/README.md`
+- `frontend/package-lock.json`
+
+**Problema y cómo lo resolví**
+- Después de revisar la retroalimentación del profesor, identifiqué que faltaba documentación sobre el frontend y el reporte de ingresos por servicio. También faltaba el archivo package-lock.json en el repositorio. Para solucionarlo, completé la documentación pendiente y generé automáticamente el archivo de dependencias mediante npm install.
+
+**Uso de IA**
+- Utilicé la IA para interpretar las observaciones del profesor, revisar qué documentación faltaba y entender cómo generar correctamente el archivo package-lock.json. Adapté las recomendaciones a la estructura de nuestro proyecto.
 
 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
