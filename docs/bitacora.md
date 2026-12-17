@@ -263,16 +263,16 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════ 
 
 
-══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 
 ### Reporte del problema – Ingresos por servicio
 
 - En la revisión identificamos que faltaba consultar cuánto ingresó por cada servicio entre dos fechas. Para completarlo, debemos crear un caso de uso que sume los subtotales de las atenciones pagadas y los agrupe por servicio. Luego habilitaremos una ruta en la API y comprobaremos los resultados en Postman. 
 
-══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 
 
-══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 
 **Commit 5 de Benja**
 
@@ -288,7 +288,7 @@ Cada integrante escribe solo su propia sección, a partir de sus propios commits
 
 - **IA:** Utilicé Claude para revisar si había errores en el código y ChatGPT como apoyo para generar la colección JSON, configurar Postman y solucionar problemas de importación y autenticación.
 
-══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 
 ### Nain
 
@@ -322,7 +322,7 @@ En `listados.py` agregué la búsqueda por texto, los filtros y la paginación. 
 
 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 
-══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 **Commit 6 de Benja — Semana 6 (16/12/2026)**
 
 - **Qué hice:** Implementé el frontend de la gestión de atenciones veterinarias utilizando React y Vite. Desarrollé el listado de atenciones, la visualización de sus detalles y un formulario para registrar nuevas atenciones con múltiples servicios, permitiendo agregar y quitar líneas, modificar cantidades y calcular automáticamente los subtotales y el total estimado. También implementé los cambios de estado según el rol del usuario y la interfaz del reporte de ingresos por servicio, conectándola con el endpoint desarrollado durante la Semana 5.
@@ -335,7 +335,7 @@ En `listados.py` agregué la búsqueda por texto, los filtros y la paginación. 
 
 - **IA:** Utilicé ChatGPT para revisar la implementación de los componentes de React, resolver problemas relacionados con la instalación de dependencias mediante pnpm e identificar la causa de los errores de conexión con Oracle.
 
-══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 
 **Commit 6 de Naín — Semana 6 **
 
@@ -349,4 +349,33 @@ En `listados.py` agregué la búsqueda por texto, los filtros y la paginación. 
 
 - **IA:** [no se uso]
 
-══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+### Semana 6 – Joaquín Villarroel
+
+**Mi commit**
+- `comit 8 de villarroel`
+
+**Qué hice**
+- Desarrollé las pantallas de administración de dueños, mascotas y servicios utilizando React y Vite.
+- Implementé formularios para crear, editar y eliminar registros con confirmación.
+- Agregué búsqueda, filtros y paginación en los listados.
+- Conecté los formularios con la API del backend y configuré la visualización de botones según el rol del usuario.
+- Incorporé mensajes de error, confirmación y carga.
+
+**Archivos modificados y creados**
+- `frontend/src/campos.js`
+- `frontend/src/Lista.jsx`
+- `frontend/src/Maestras.jsx`
+
+**Problema y cómo lo resolví**
+- Cada entidad tenía diferentes campos y necesitaba realizar operaciones similares. Para evitar repetir código, creé componentes reutilizables y configuré los campos correspondientes a cada entidad en `campos.js`.
+- También tuve que adaptar los listados al formato de respuesta de la API, utilizando `results` para mostrar los registros y `next` y `previous` para controlar la paginación.
+
+**Uso de IA**
+- Utilicé la IA para revisar errores, comparar mi código con el resultado esperado y entender cómo conectar los componentes de React con la API de Django. Adapté los formularios, filtros y listados según las necesidades de nuestro proyecto.
+
+**Próxima semana**
+- Revisar el funcionamiento completo del proyecto, corregir posibles errores y preparar la presentación y defensa individual, repasando el flujo de las peticiones entre el frontend, backend y la base de datos.
+
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
