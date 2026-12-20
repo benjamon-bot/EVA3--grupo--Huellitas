@@ -29,7 +29,11 @@ SECRET_KEY = os.environ["SECRET_KEY"]
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DEBUG", "false").lower() == "true"
 
-ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    "192.168.1.10",
+]
 
 
 # Application definition
@@ -169,7 +173,11 @@ REST_FRAMEWORK = {
 # ------------------------------------------------------------------
 # CORS — orígenes de desarrollo típicos de React / Angular / Astro
 # ------------------------------------------------------------------
-CORS_ALLOWED_ORIGINS = ["http://localhost:5173"]
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://192.168.1.10:5173",
+]
+
 # Permite que el navegador envie/reciba cookies en peticiones CORS
 # (el frontend debe usar fetch con credentials: 'include')
 CORS_ALLOW_CREDENTIALS = True
