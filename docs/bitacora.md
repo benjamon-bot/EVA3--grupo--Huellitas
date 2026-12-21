@@ -337,6 +337,23 @@ En `listados.py` agregué la búsqueda por texto, los filtros y la paginación. 
 
 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 
+**Actualización de Benja — Semana 6**
+
+- **Qué hice:** Realicé pruebas funcionales del módulo de Servicios y comprobé su integración con el módulo de Atenciones. Verifiqué la creación, modificación, desactivación, eliminación, búsqueda mediante filtros y paginación de los servicios, además de las diferencias entre las opciones disponibles para los roles de veterinario y recepción.
+
+- **Archivos revisados:** `veterinaria/domain/entities/servicio.py`, `veterinaria/domain/entities/detalle_atencion.py`, `veterinaria/application/use_cases/servicio_use_cases.py`, `veterinaria/adaptadores/serializers/entradas.py`, `frontend/src/Atenciones.jsx` y `sql/01_crear_tablas.sql`.
+
+- **Validaciones:** Comprobé que el sistema rechaza precios negativos con una respuesta HTTP 400 y permite registrar servicios gratuitos con precio igual a cero. También comprobé que los nombres y códigos duplicados generan una respuesta HTTP 409, evitando registros repetidos.
+
+- **Pruebas:** Registré los servicios Baño sanitario y Limpieza dental. Modifiqué el precio de Limpieza dental de $0 a $25.000, lo desactivé y comprobé que desapareciera de las opciones disponibles para nuevas atenciones. Posteriormente verifiqué que el sistema impidiera eliminar Baño sanitario por encontrarse asociado a una atención, mientras que Limpieza dental pudo eliminarse correctamente.
+
+- **Resultados:** Las 14 comprobaciones funcionales realizadas sobre el módulo de Servicios fueron satisfactorias. Verifiqué el comportamiento de las reglas de negocio relacionadas con `PrecioServicioInvalidoError`, `ServicioDuplicadoError` y `ServicioEnUsoError`, además de la relación entre Servicio y DetalleAtencion.
+
+- **IA:** Utilicé ChatGPT como apoyo para organizar los casos de prueba, interpretar los códigos de respuesta HTTP, revisar las validaciones implementadas en las distintas capas del proyecto y preparar la explicación técnica de mis funcionalidades para la defensa.
+
+
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
 **Commit 6 de Naín — Semana 6 **
 
 - **Qué hice:** Armé la base del frontend en React con Vite y todo lo que une la aplicación con Django. Implementé el inicio de sesión con cookie HttpOnly y CSRF, la recuperación de la sesión al recargar y el cierre de sesión. Controlé las rutas con `#/`, de modo que las pantallas privadas redirigen al login si no hay sesión. El menú y las acciones visibles dependen del rol del usuario (veterinario o recepción). Centralicé las peticiones al backend en un solo módulo, que maneja cookies, CSRF y los errores de la API, y creé los avisos compartidos de carga, éxito y error, junto con el formato de dinero chileno. También definí los estilos generales de las pantallas.
