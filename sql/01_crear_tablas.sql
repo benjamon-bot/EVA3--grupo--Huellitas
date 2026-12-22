@@ -117,6 +117,7 @@ CREATE TABLE servicios (
     codigo VARCHAR2(10) NOT NULL,
     nombre VARCHAR2(100) NOT NULL,
     descripcion VARCHAR2(200),
+    codigo VARCHAR2 (20) NOT NULL, 
     precio NUMBER(10,2) NOT NULL,
 
     activo NUMBER(1)
