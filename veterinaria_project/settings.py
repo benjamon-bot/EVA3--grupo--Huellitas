@@ -32,7 +32,7 @@ DEBUG = os.getenv("DEBUG", "false").lower() == "true"
 ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
-    "10.205.4.53",
+    "10.50.0.44",
 ]
 
 
@@ -176,7 +176,7 @@ REST_FRAMEWORK = {
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-    "http://10.205.4.53:5173",
+    "http://10.50.0.44:5173",
 ]
 # Permite que el navegador envie/reciba cookies en peticiones CORS
 # (el frontend debe usar fetch con credentials: 'include')
